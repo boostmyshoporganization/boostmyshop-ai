@@ -1,0 +1,31 @@
+{
+  "name": "boostmyshop",
+  "displayName": "Boostmyshop",
+  "version": "1.1.0",
+  "description": "Boostmyshop MCP connector and seven operations skills that help your AI assistant read e-commerce fulfillment data, explain what is blocking, and prepare only the actions your connection allows: daily review, picking waves, stock-outs, purchasing, order diagnosis, and channel sync.",
+  "author": {
+    "name": "Boostmyshop",
+    "url": "https://www.boostmyshop.com"
+  },
+  "homepage": "https://www.boostmyshop.com",
+  "repository": "https://github.com/boostmyshoporganization/boostmyshop-ai",
+  "license": "MIT",
+  "keywords": [
+    "boostmyshop",
+    "e-commerce",
+    "logistique",
+    "fulfillment",
+    "oms",
+    "wms",
+    "mcp"
+  ],
+  "icon": "./assets/boostmyshop.png",
+  "privacyPolicyUrl": "https://www.boostmyshop.com/en/legal/privacy-policy",
+  "mcpServers": {
+    "boostmyshop": {
+      "type": "http",
+      "url": "https://mcp.boostmyshop.com",
+      "note": "The Boostmyshop MCP server helps you review orders, stock, purchasing, fulfillment and sales channel activity. Connect via OAuth with your Boostmyshop account and an invitation code. Access is read-only by default. A read and actions invitation code enables actions. Your Boostmyshop permissions apply. Every write requires a preview and an explicit yes that cites the preview reference."
+    }
+  }
+}

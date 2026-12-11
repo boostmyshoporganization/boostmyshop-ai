@@ -1,0 +1,34 @@
+name: "Skill"
+description: "Signaler un problème ou proposer une amélioration sur une Skill e-commerce autonome (skills/)."
+title: "[Skill] "
+labels: ["skill"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Ce ticket est public.** Ne collez jamais de jeton `mcp…`, de clé API, d’identifiants, d’URL de compte, de secret ni de données personnelles liées à un client ou à une commande."
+  - type: input
+    id: skill
+    attributes:
+      label: Nom de la Skill concerné
+      description: Indiquez le dossier dans `skills/<nom>`.
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Client ou agent IA utilisé
+      placeholder: ex. application desktop, IDE ou CLI
+    validations:
+      required: true
+  - type: textarea
+    id: usage
+    attributes:
+      label: Cas d’usage ou prompt anonymisé
+    validations:
+      required: true
+  - type: textarea
+    id: resultat
+    attributes:
+      label: Écart constaté ou amélioration proposée
+    validations:
+      required: true
