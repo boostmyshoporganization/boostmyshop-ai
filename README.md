@@ -11,6 +11,7 @@ Les skills (skills métier autonomes tirées de nos ressources, sans compte)
 
 | Skill | Pour quoi faire |
 | --- | --- |
+| [`migrate-without-breaking-operations`](skills/migrate-without-breaking-operations/SKILL.md) | Préparer et mener une migration e-commerce tout en maintenant les ventes et les opérations. |
 <!-- skills:fr:end -->
 
 ## English
@@ -24,6 +25,7 @@ Skills (standalone operations skills drawn from Boostmyshop resources, no accoun
 
 | Skill | What it is for |
 | --- | --- |
+| [`migrate-without-breaking-operations`](skills/migrate-without-breaking-operations/SKILL.md) | Plan and carry out an e-commerce migration while keeping sales and operations running. |
 <!-- skills:en:end -->
 
 ## Installation
