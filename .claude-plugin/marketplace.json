@@ -32,6 +32,17 @@
       ],
       "category": "productivity",
       "strict": true
+    },
+    {
+      "name": "migrate-without-breaking-operations",
+      "source": "./skills/migrate-without-breaking-operations",
+      "version": "1.0.0",
+      "description": "Plan and carry out an e-commerce migration while keeping sales and operations running.",
+      "license": "MIT",
+      "author": {
+        "name": "Boostmyshop, Dedi Agency"
+      },
+      "category": "productivity"
     }
   ]
 }
