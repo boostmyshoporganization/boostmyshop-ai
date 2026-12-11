@@ -1,0 +1,36 @@
+name: "Plugin"
+description: "Signaler un problème ou proposer une amélioration sur le plugin MCP Boostmyshop et ses skills (plugins/boostmyshop)."
+title: "[Plugin] "
+labels: ["plugin"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Ce ticket est public.** Ne collez jamais de jeton `mcp…`, de clé API, d’identifiants, d’URL de compte, de secret ni de données personnelles liées à un client ou à une commande."
+  - type: input
+    id: composant
+    attributes:
+      label: Skill ou outil du connecteur concerné
+      description: Indiquez le nom de la skill dans `plugins/boostmyshop` ou celui de l’outil MCP.
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Client ou agent IA utilisé et version
+      placeholder: ex. application desktop, IDE ou CLI
+    validations:
+      required: true
+  - type: textarea
+    id: comportement
+    attributes:
+      label: Comportement observé et comportement attendu
+      description: Anonymisez les exemples.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Étapes pour reproduire
+      description: Facultatif. Anonymisez les étapes.
+    validations:
+      required: false
