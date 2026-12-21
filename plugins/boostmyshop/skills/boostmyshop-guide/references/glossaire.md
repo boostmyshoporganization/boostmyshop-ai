@@ -1,9 +1,10 @@
 # Mots du marchand et mots des écrans
 
 Lire par objet : « en cours », « bloqué », « colis » et « étiquette » ont plusieurs sens.
-Employer le terme français pour expliquer le métier et reprendre le libellé anglais affiché dans myF pour guider vers l'écran.
+Expliquer le métier en français et reprendre le libellé anglais affiché dans myF, celui de ce compte, pour guider vers l'écran.
 Un mot du lexique ne prouve ni la présence du bouton sur ce compte ni sa disponibilité via l'assistant.
-Niveau de preuve et chemins actuels : [ecrans.md](ecrans.md).
+Chemins et preuves : [ecrans.md](ecrans.md).
+Vérifier l'effet d'une action ou une valeur du compte dans l'aperçu, le reçu ou l'écran concerné.
 
 ## Compte, dépôts et connexions
 
@@ -177,6 +178,3 @@ Niveau de preuve et chemins actuels : [ecrans.md](ecrans.md).
 | Impayés, encours | Paiements en attente | Pending Payments | Pas déductible du statut Pending. |
 | Stock qui dort | Valeur du stock / stock dormant | Stock value / Dead stock | Prix, devise et base nécessaires. |
 | Délai de prépa, J+1 | Délai commande → expédition | Shipping delay | Durée calendaire entre commande et expédition. |
-
-Utiliser le libellé affiché dans le compte pour guider l'utilisateur. Les traductions françaises servent de repères.
-Vérifier l'effet d'une action ou une valeur du compte dans l'aperçu, le reçu ou l'écran concerné.

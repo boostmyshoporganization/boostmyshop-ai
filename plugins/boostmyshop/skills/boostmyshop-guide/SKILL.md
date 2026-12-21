@@ -11,7 +11,7 @@ description: >-
   pas pour du marketing Boostmyshop, myPricing, myWebPOS seul, une traduction seule ou une question sans
   lien avec le serveur MCP Boostmyshop.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Choisir la bonne marche à suivre
@@ -69,7 +69,7 @@ Si la skill métier n'est pas installée, le dire ; donner les lectures possible
 
 Si la lecture révèle un problème à résoudre, suivre la skill métier ; ne pas empiler des appels sans diagnostic.
 
-Pour un stock passé : l’enquête est admise. Lire [la conduite du stock passé](references/regles-de-lecture.md) avant
+Pour un stock passé : l’enquête est admise. Lire [la conduite du stock passé](references/regles-de-lecture.md#stock-passe) avant
 `myf_find_stock_movements` : `stock_after` enregistré (0 conservé, null pour transfert), ancre fiable ou
 sauvegarde quotidienne qualifiée. Sans ancre fiable, stock actuel et journal complet exigent un point commun prouvé.
 Si mouvements ou collègues sont refusés : journal/liste non lus, jamais vides ou à zéro ; vérifier dans myF ([garde de lecture](references/regles-de-lecture.md)).
@@ -107,6 +107,7 @@ explicite passe directement au brouillon.
 Relayer une seule fois la proposition de signalement dans le texte de la réponse, hors de la carte.
 Pour l’accord d’écriture, afficher la référence de l’aperçu et réserver le jeton à l’appel de confirmation.
 
+Recueillir l’attendu, l’observé, un exemple, la fréquence et l’impact.
 Rédiger le signalement en décrivant ce que l’utilisateur cherchait à faire, ce qu’il attendait et ce qui s’est passé.
 Votre question et des références de produit utiles (SKU, nom de produit) pour reproduire le problème peuvent figurer dans le rapport.
 Retirer les adresses e-mail, les numéros de téléphone ainsi que les noms et adresses des clients finaux.
@@ -118,6 +119,7 @@ et soumettre un nouveau brouillon. En cas de refus, transmettre le motif. Avant 
 le `confirmation_token` et l’`action_summary` d’un brouillon complet. Montrer **tel quel** le nouveau texte exact
 et demander « Envoyer ce signalement à Boostmyshop ? ». Au tour suivant, après le oui sur ce texte, appeler
 `action: send` avec le jeton et le résumé exacts. Un accord antérieur ne vaut pas pour le nouveau texte.
+Sans oui au texte montré, ne rien envoyer. Aucune confirmation de classe myF. `action: status` suit les signalements envoyés.
 Boostmyshop conserve le signalement envoyé dans un espace privé pour reproduire et corriger le problème.
 
 ## Réponse attendue

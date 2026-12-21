@@ -1,8 +1,9 @@
 # Où agir dans Boostmyshop
 
-Les chemins sont regroupés par métier avec les libellés anglais entre parenthèses.
+Chemins par métier, libellés anglais entre parenthèses. Mots du marchand : [glossaire.md](glossaire.md).
 Pour un chemin non vérifié à l'écran, indiquer le niveau de menu connu et préciser ce qu'il reste à vérifier.
 Un bouton visible ne prouve ni le droit d'agir ni la disponibilité de l'action via votre assistant IA.
+Une preuve nouvelle dans l’écran actuel prime ces réserves ; ne copier aucun contenu de ligne client.
 
 ## Point du jour
 
@@ -20,7 +21,7 @@ Un bouton visible ne prouve ni le droit d'agir ni la disponibilité de l'action 
 |---|---|---|
 | Lire prêtes, partielles, ruptures, bloquées | Ventes > Préparation de commandes > En stock / Partielles / Épuisées / Bloquées (Sales > Order preparation > In Stock / Partial / Backorder / On hold) | quatre grilles vues, distinctes du filtre Status. |
 | Créer ou compléter une vague | Même écran > En stock ou Partielles > Actions de masse > Créer une vague / Ajouter à une vague (In Stock or Partial > Bulk actions > Create a new batch / Add to existing batch) | libellés vus ; formulaire non exploré. Cela ne prouve pas que le planificateur IA accepte les partielles. |
-| Lever une attente | Même écran > Bloquées > Unhold | seule action de masse observée sur On hold ; via l’assistant, la réponse du préparateur fait foi. |
+| Lever une attente | Même écran > Bloquées > Unhold | seule action de masse observée sur On hold. |
 | Suivre, imprimer, clôturer une vague | Même écran > Nouvelles / Actives / Toutes les vagues (New batches / Active batches / All batches) > View, Print ou Close | Détail et avertissements non vérifiés à l'écran. All batches liste les vagues terminées. Le filtre outil all a son propre périmètre. |
 | Ajuster ou retirer une commande de vague | Même écran > [vague] > View | Détail de la vague et boutons Save / Remove non vérifiés à l'écran. |
 | Assistant et règles | Même écran > Assistant de vague (Batch helper) | Panneau et options Execute / Execute all rules / Edit rules non vérifiés à l'écran. |
@@ -47,11 +48,10 @@ Un bouton visible ne prouve ni le droit d'agir ni la disponibilité de l'action 
 - Dans **Stock movements**, chercher le niveau après mouvement sous l’icône de direction, dans la colonne
   sans titre à côté de Qty. Pour un transfert, la valeur est null. Vérifier la fiabilité du solde rapporté
   avant de l’utiliser pour établir un stock exact.
-  Lire [la conduite du stock passé](regles-de-lecture.md).
+  Lire [la conduite du stock passé](regles-de-lecture.md#stock-passe).
 - **Historique du stock du dépôt** : grille de sauvegardes liée au dépôt, ligne du jour puis Download.
   Le nom exact de l’onglet et la navigation complète restent non observés ; ne pas inventer un bouton.
-  Demander le fichier utile ou une lecture exposée ; aucun accès direct au stockage ni lancement de sauvegarde.
-  La sauvegarde rapporte une quantité calculée depuis le journal, sans instant exact garanti.
+  Demander le fichier utile ou une lecture exposée.
 
 ## Passer les commandes fournisseurs
 
@@ -61,7 +61,7 @@ Un bouton visible ne prouve ni le droit d'agir ni la disponibilité de l'action 
 | Conditions d'achat et colisage | Achats > Association produit/fournisseur (Purchasing > Product / Supplier association) | grille vue ; Buying price, Last buying price, MOQ, Pack qty, Primary supplier distincts. |
 | Fournisseurs | Achats > Fournisseurs (Purchasing > Suppliers) | liste vue ; fiche et conditions détaillées non explorées. |
 | Lignes et ETA | Purchasing > Purchase orders > [PO] | Lire l'ETA en en-tête. Onglets General / Products / Add Products / Receptions / History non vérifiés à l'écran. |
-| Notifier le fournisseur | Purchasing > Purchase orders > [PO] > Notify | bouton vu sans activation ; envoi externe (classe 3) ; via l’assistant, la réponse du préparateur fait foi. Aucun bouton Send attesté. |
+| Notifier le fournisseur | Purchasing > Purchase orders > [PO] > Notify | bouton vu sans activation ; envoi externe (classe 3). Aucun bouton Send attesté. |
 | Réceptionner | Purchasing > Purchase orders > [PO] > Receive ; Purchasing > Receptions | bouton et grille vus, formulaire de réception non exploré. |
 | Clôturer | Purchasing > Purchase orders > Bulk actions > Change status to complete | Action non vérifiée à l'écran. La réception se fait dans [PO] > Receive. |
 | Réception libre | Réceptions libres (Free receptions) | Chemin UI exact non exploré ; ne pas confondre la grille Receptions avec un formulaire de réception libre. |
@@ -74,9 +74,9 @@ Un bouton visible ne prouve ni le droit d'agir ni la disponibilité de l'action 
 | Statut, lignes, dépôt | Ventes > Commandes > [commande] > Vue d'ensemble (Sales > Orders > [order] > Overview) | Overview vu ; boutons observés sur un état Processing seulement. |
 | Hold, Unhold, annulation, clôture | Sales > Orders > Bulk actions ; détail > Overview | Hold, Unhold, Cancel et Force to complete vus dans la grille ; Unhold du détail non vérifié. La présence du bouton indique où faire le geste dans le back-office. |
 | Adresse, transport | Détail > Overview > Shipping Address / Billing Address / Shipping | icônes vues ; formulaires et point relais non explorés. |
-| Réimporter | Détail > Overview > Reimport | bouton vu ; effets non testés. Classe dynamique ; via l’assistant, la réponse du préparateur fait foi. |
+| Réimporter | Détail > Overview > Reimport | bouton vu ; effets non testés. Classe dynamique. |
 | Documents, historique, nouvelle expédition ou facture | Détail > Documents / History / New Shipment / New Invoice | Détail des onglets et formulaires non vérifié à l'écran. Facturation et expédition ont un effet externe (classe 3). |
-| Suivi et confirmation au canal | Ventes > Expéditions (Sales > Shipments) | grille vue ; Delivery status, Trackings et Confirmed to sales channel séparés. |
+| Suivi et confirmation au canal | Ventes > Expéditions (Sales > Shipments) | grille vue ; Delivery status, Trackings et Confirmed to sales channel séparés ; un rafraîchissement du suivi n'est pas un renvoi au canal. |
 | Retour lié à une commande | Détail > RMA ; Ventes > Retours clients (Sales > Customer returns) | onglet non ouvert. grille et Create RMA from order / Receive RMA vus ; traitement non exploré. |
 
 ## Réparer une synchro
@@ -84,18 +84,15 @@ Un bouton visible ne prouve ni le droit d'agir ni la disponibilité de l'action 
 | Besoin | Chemin français (anglais) | Preuve / réserve |
 |---|---|---|
 | Activation et contexte | Intégrations > [intégration] > General (Integrations > [integration] > General) | Vérifier les formulaires dans l'écran actuel, selon le connecteur. |
-| Exécution, planification, erreurs | Même fiche > Feeds / Feed History / Items in error | Panneaux non vérifiés à l'écran. Pour Sync error logs ou Feed execution logs, vérifier l'accès dans myF. |
-| Relancer un flux | Integrations > Action ; fiche > Feeds | Vérifier les codes des flux proposés pour l'intégration. Via l’assistant, suivre la réponse du préparateur. |
-| Mappings transport, paiement, statut | Integrations > [intégration] | Parent vérifié ; **trois chemins précis non explorés**, ne pas inventer d'onglet. |
+| Exécution, planification, erreurs | Integrations > [intégration] > Feeds / Feed History / Items in error | Panneaux non vérifiés à l'écran. Pour Sync error logs ou Feed execution logs, vérifier l'accès dans myF. |
+| Relancer un flux | Integrations > Action ; fiche > Feeds | Vérifier les codes des flux proposés pour l'intégration. |
+| Mappings transport, paiement, statut | Integrations > [intégration] | Parent vérifié ; **trois chemins précis non explorés**, ne pas inventer d'onglet. Un mapping local n'est pas une reprise de flux. |
 | Commandes non importées, éléments ignorés | Orders not imported / Items ignored | Emplacement exact non vérifié à l'écran. |
 
 ## Autres lectures et actions hors vague
 
-Inventory > Warehouses, Stock movements, Stock take et Barcode inventory : listes vues.
-Vérifier à l'écran le formulaire Stock take > New stock take, puis Scan Products et Apply > Validate.
-Barcode inventory affichait Add Stock : ce n'est pas le comptage d'un document Stock take.
-Purchasing > Supplier return : grille vue ; retour fournisseur distinct du RMA client.
-Sales > Shipping labels ouvre Carrier accounts ; Sales > Manifest affiche EDI Status.
-Les réglages transporteur, Automatic manifests et les actions documentaires restent non explorés.
-
-Une preuve nouvelle dans l’écran actuel prime ces réserves ; ne copier aucun contenu de ligne client.
+| Besoin | Chemin français (anglais) | Preuve / réserve |
+|---|---|---|
+| Entrepôts, mouvements et inventaires | Inventory > Warehouses, Stock movements, Stock take et Barcode inventory | listes vues. Vérifier à l'écran le formulaire Stock take > New stock take, puis Scan Products et Apply > Validate. Barcode inventory affichait Add Stock : ce n'est pas le comptage d'un document Stock take. |
+| Retour fournisseur | Purchasing > Supplier return | grille vue ; retour fournisseur distinct du RMA client. |
+| Étiquettes et manifestes | Sales > Shipping labels / Sales > Manifest | Sales > Shipping labels ouvre Carrier accounts ; Sales > Manifest affiche EDI Status. Les réglages transporteur, Automatic manifests et les actions documentaires restent non explorés. |

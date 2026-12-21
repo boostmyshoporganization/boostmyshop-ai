@@ -13,7 +13,7 @@ description: >-
   (boostmyshop-passer-commandes-fournisseurs), un stock publié faux sur un canal (boostmyshop-reparer-synchro)
   ou une traduction seule.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Traiter les ruptures et les reliquats
@@ -29,7 +29,7 @@ Relayer tout aperçu en [trois lignes au plus](references/ecritures.md#apercu-tr
 - Nommer l'entrepôt demandé ou ceux effectivement lus, avec heure et fuseau. Ne pas fusionner les besoins des dépôts.
 - Si la demande vise seulement une PO déjà choisie, passer à `boostmyshop-passer-commandes-fournisseurs` ;
   dans le traitement d'une rupture, garder les étapes d'achat ou de relance justifiées par sa couverture.
-- Stock passé : lire [la conduite du stock passé](references/regles-de-lecture.md), puis enquêter sur produit/dépôt/mesure/instant/fuseau.
+- Stock passé : lire [la conduite du stock passé](references/regles-de-lecture.md#stock-passe), puis enquêter sur produit/dépôt/mesure/instant/fuseau.
   Une enquête historique seule ne déclenche ni plan d'achat ni correction de stock.
 - Pour un besoin disparu, des seuils ou un produit seul, commencer par `myf_read_products` (`view: detail`,
   `product`, `warehouse`, `sections: [stock, waiting_orders, incoming, suppliers]`), puis le plan de l'étape 3.

@@ -14,7 +14,7 @@ description: >-
   (boostmyshop-passer-commandes-fournisseurs). Un bilan historique, une fiche produit, une liste
   de retours, la configuration du compte ou une traduction seuls ne déclenchent pas ce skill.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Faire le point du jour
