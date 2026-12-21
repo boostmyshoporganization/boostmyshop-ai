@@ -13,7 +13,7 @@ pour une action construite, puis suivre sa réponse actuelle.
 | « Open = livraison à venir » | Statut de chaque PO | Open contient aussi Draft ; seul un PO attendu vérifié entre dans la couverture attendue. |
 | « Expected prouve que le fournisseur a le bon » | État de notification si lisible ; réglages groupés si disponibles | Notification et statut sont distincts ; pas de preuve de livraison d'e-mail par le statut. |
 | « Complete veut dire stock reçu » | Documents de réception et compteurs, stock du même entrepôt | Une clôture ne crée pas de réception. Dire ce qui a été reçu et ce qui reste non lu. |
-| « Je corrige l'ancien prix et tout se recalcule » | Action réellement demandée et prix de la ligne | Modifier une ligne passe par un aperçu ; Restore prices : écran [PO] > Products ou préparateur si demandé, sa réponse fait foi. |
+| « Je corrige l'ancien prix et tout se recalcule » | Action réellement demandée et prix de la ligne | Pour modifier le prix d’une ligne, préparer la modification et montrer l’aperçu. Pour actualiser les prix du bon, ouvrir Achats > Commandes fournisseurs > Produits > Actualiser les prix. |
 | « Le stock et le CUMP seront forcément à jour après Receive » | Moteur, réglages et stock relus ; indicateurs de valorisation exposés | Ne promettre ni réservation supplémentaire ni valorisation finale immédiate. |
 
 ## Colisage et réception
@@ -27,11 +27,9 @@ Le champ de façade `quantity` représente les unités et doit être cohérent a
 `pack_qty`. Ne pas faire passer un besoin en unités pour un nombre de colis ; ne pas remplacer un
 colisage inconnu par 1. MOQ article et minimum monétaire du fournisseur sont distincts.
 
-Selon le moteur, le colisage appliqué à la réception peut différer de celui de la ligne. S'en tenir à l'aperçu.
-Y vérifier la conversion, le moteur et les effets, y compris pour les unités défectueuses et les sources de lots.
-Si l'aperçu est incomplet, orienter vers [PO] > Receive et y faire vérifier les éléments manquants.
-Si la quantité prévue dépasse le reliquat, faire préciser la quantité à réceptionner et refaire l'aperçu
-avant de demander l'accord.
+Selon le moteur, le colisage appliqué à la réception peut différer de celui de la ligne.
+Vérifier la conversion, les unités défectueuses et les sources de lots à [l’écran de réception de myF](parcours-actions.md#prepare-purchase-order-receive).
+Si l’arrivage dépasse le reliquat, faire préciser la quantité à saisir avant le geste.
 
 ## Couverture des achats
 

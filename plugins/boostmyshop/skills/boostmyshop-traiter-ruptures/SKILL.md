@@ -13,7 +13,7 @@ description: >-
   (boostmyshop-passer-commandes-fournisseurs), un stock publié faux sur un canal (boostmyshop-reparer-synchro)
   ou une traduction seule.
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # Traiter les ruptures et les reliquats
@@ -62,9 +62,8 @@ Avant toute action, suivre les [parcours par action](references/parcours-actions
 | stock présent, non réservé | enquête de réservation | physique, disponible, réservations et commandes en attente |
 
 `myf_read_products` (`view: detail`, `sections: [stock, incoming, waiting_orders]`) complète un cas ambigu.
-Si le stock est réservé ailleurs, aucun outil livré ne le réaffecte : « pas possible via l’assistant ».
-Écran Produits > produit > À expédier > Allocation du stock (Products > produit > Orders to ship > Stock Allocation),
-chemin à vérifier dans myF. Pour une commande pending, lire `myf_read_orders` (`view: detail`, `reference`) :
+Si le stock est réservé ailleurs, le réaffecter est à faire dans myF : Produits > [produit] > À expédier > Allocation du stock (Products > [product] > Orders to ship > Stock Allocation).
+Pour une commande pending, lire `myf_read_orders` (`view: detail`, `reference`) :
 elle n'est pas encore libérée pour la préparation, ce qui ne signifie pas forcément impayée.
 
 Stock passé : `myf_find_stock_movements` peut lire `stock_after` enregistré (0 conservé, null pour transfert).
@@ -98,7 +97,8 @@ Avec jeton admissible : aperçu des colis/unités, montant HT/devise → nouveau
 - Pour `receive`, fournir `ids` et `lines` avec les unités arrivées, dans la limite de 50 lignes par appel.
   Pour `create`, fournir `reference`, `from_warehouse` et `to_warehouse`. Pour `cancel`, fournir les `ids` lus.
 - Pour la fiche ou les seuils, appeler le préparateur construit indiqué dans les
-  [parcours stock](references/parcours-actions.md). Inventaire et emplacement suivent ce même cas général.
+  [parcours stock](references/parcours-actions.md). Emplacement ainsi que création et scan d’inventaire (sur les comptes où l’inventaire est activé) suivent ce même cas général.
+- **[À faire dans myF](references/parcours-actions.md#a-faire-dans-myf)** : corriger une quantité en stock, valider un inventaire ou appliquer une proposition de l’assistant stock. Donner l’écart, le motif et l’écran.
 - La réponse serveur décide : refus/indisponibilité → raison renvoyée puis écran du parcours ; jeton admissible →
   aperçu, nouveau oui citant sa référence et confirmation de sa classe puis objet et stocks affectés relus. Aucun transfert reçu déduit de l’en-tête.
 - Population/écarts, unités, sources et effets nécessaires doivent être résolus dans l’aperçu.
@@ -119,7 +119,7 @@ Avec jeton admissible : aperçu des colis/unités, montant HT/devise → nouveau
 
 ## Validations et refus
 
-Un oui par engagement : brouillon, transfert, réception, tags ou tâche. Lire références, dépôt, colis et unités, montant HT/devise,
+Un oui par engagement : brouillon, transfert et sa réception, tags ou tâche. Lire références, dépôt, colis et unités, montant HT/devise,
 effets, exclusions et réversibilité ; relayer seulement les trois lignes utiles. Aucune conversion manuelle.
 Avec aperçu et jeton admissible, confirmer la classe renvoyée : `myf_confirm_class_1`, `myf_confirm_class_2`
 ou `myf_confirm_class_3` après le nouveau oui qui cite la référence. En classe 3, il vient de l’utilisateur habilité. Suivre [l’accord d’écriture](references/ecritures.md#accord-ecriture) et recopier `preview_ref`, `confirmation_token` et `action_summary` exacts.
@@ -134,7 +134,7 @@ selon les [replis](references/actions-et-replis.md). Après résultat inconnu/pa
 « À [heure, fuseau], [entrepôts lus] : Épuisées [N], Partielles [N] ; [produits non couverts effectivement lus]. »
 Puis tableau : SKU | commandes en attente | manque en unités | couverture et date prévue | suite.
 Exemple de forme : « [SKU] : [manque lu] unités, [couverture lue]. Je propose [engagement].
-L'aperçu retient [colis], [unités], [montant et devise HT]. Confirmez-vous cet aperçu ? »
+L'aperçu retient [colis], [unités], [montant et devise HT]. Répondez « Oui [référence de l’aperçu] ». »
 Si le serveur refuse : donner séparément sa raison et l’écran de repli, sans demander de validation.
 Finir par ce qui est vérifié, à approuver, à faire dans myF et non lu, avec raison. Ne pas montrer les noms d'outils.
 

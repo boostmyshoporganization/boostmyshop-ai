@@ -20,11 +20,11 @@ Lire quand une file, une vague ou une liste ne correspond pas à l'écran.
 | « Retirer = annuler la commande » | lire préparation et commande après retrait | remove_orders supprime la préparation, sans annulation commerciale |
 | « Clôturée = tout expédié » | Utiliser le reçu pour les sorties et les commandes conservées. Relire le statut de la vague et vérifier les sorties dans Sales > Order preparation > [vague] si le reçu ne les établit pas. | close peut retirer packed et conserver picked sans rendre complete |
 | « Fix est une lecture » | geste hors catalogue du pack : donner New batches / Active batches > Fix | recalcule et peut libérer le chariot, donc modifie |
-| « Purger seulement les expédiées est sans risque » | préciser contexte et réglage emballées non lu ; aperçu réservé et relais myF | la purge peut supprimer packed et n'a pas d'inverse exact |
+| « Purger seulement les expédiées est sans risque » | préciser contexte et réglage emballées non lu ; purge à faire dans myF | la purge peut supprimer packed et n'a pas d'inverse exact |
 
 Vérifier la cause du symptôme avant de proposer une correction. Un kit
 absent de la file peut manquer de composants ; lire `myf_read_products`
 (`view: detail`, `product`, `sections: [components, stock]`) plutôt que créer
 une vague artificielle. Un chiffre incohérent ne justifie aucun ajustement de stock.
 
-Les champs du détail de vague, des règles et des missions restent à vérifier dans myF.
+Vérifier dans myF les champs du détail de vague, des règles et des missions.

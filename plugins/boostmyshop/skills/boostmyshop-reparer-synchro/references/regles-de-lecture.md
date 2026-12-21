@@ -63,8 +63,8 @@ pour un non-lu, donner l'écran et sa réserve.
 ## Lectures incomplètes et pièges connus
 
 - **Non lu** : nommer le fait absent, reprendre seulement la raison effectivement connue, puis expliquer
-  sa conséquence et l’écran précis où vérifier. Une raison serveur sans oracle reste une raison annoncée, pas un fait certifié.
-  Choisir le repli du métier dans [ecrans.md](ecrans.md), signaler si le détail est non exploré.
+  sa conséquence et l’écran précis où vérifier. Une raison serveur non vérifiée reste une raison annoncée, pas un fait certifié.
+  Indiquer l’écran du métier dans [ecrans.md](ecrans.md). Si le détail n’est pas visible, le préciser.
 - **Commande « introuvable » après une recherche filtrée** : elle peut exister hors de ces filtres. La relire en détail, sans filtre, avant de conclure à son absence ou de proposer un import.
 - **Mouvements de stock ou collègues refusés par myF** : journal ou liste non lus, ni vides ni à zéro ; renvoyer vers Inventory > Stock movements ou l’écran myF des collègues, sans conclure. Ne pas inventer la cause du refus.
 

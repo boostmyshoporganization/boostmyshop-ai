@@ -1,7 +1,7 @@
 # Vagues, modes et bacs
 
 Suivre les [parcours par action](parcours-actions.md) avant tout geste : appeler le préparateur sans effet
-pour une action construite, puis suivre sa réponse actuelle.
+pour une action construite, puis suivre sa réponse actuelle. Créer ou compléter une vague se fait dans myF.
 
 Lire pour choisir une création, expliquer l'automatisme ou modifier la méthode de picking.
 
@@ -32,18 +32,15 @@ Après le geste manuel, relire les vagues et leurs références restant à expé
 
 ## Création native par action de masse
 
-- Le préparateur reçoit l'entrepôt explicitement ; la mutation native utilise le
-  contexte courant de préparation de l'utilisateur. Son changement persiste et doit
-  être annoncé dans l'aperçu. Un contexte modifié entre aperçu et confirmation exige
-  un nouvel aperçu et un nouveau oui.
+- Vérifier l’entrepôt avant de [créer la vague dans myF](parcours-actions.md#prepare-wave-create).
+  La création native utilise le contexte courant de préparation et un changement de dépôt y persiste.
 - Les défauts natifs sont une vague nouvelle, type `all`, libellé horodaté,
   priorité 2, responsable de vague non affecté, méthode globale ou valeur par défaut.
   Ce sont des défauts, pas des valeurs lues sur le compte.
 - Les préparations reçoivent l'utilisateur authentifié, qui peut différer de
   l'opérateur choisi sur le banc. Aucune imprimante n'est passée à cette création.
-- La route native n'accepte ni nom personnalisé ni tri. Le schéma du préparateur
-  expose `label`, mais ne pas promettre que la création native l'a appliqué :
-  relire puis préparer `myf_prepare_wave` (`action: adjust`) pour renommer si nécessaire.
+- La création native ne prend pas de nom personnalisé ni de tri.
+  Relire la vague, puis suivre le [parcours d’ajustement](parcours-actions.md#prepare-wave-adjust) si elle doit être renommée.
 - Une commande déjà en préparation ou sans quantité réservée peut être ignorée.
   Le retour ne donne aucun id de vague. Ne pas prendre la dernière vague par date
   comme preuve : confronter numéro, entrepôt et appartenances de toute la sélection.
@@ -56,9 +53,8 @@ Après le geste manuel, relire les vagues et leurs références restant à expé
 
 `myf_plan_picking_waves` travaille sur En stock ; ce n'est ni le Batch helper de
 myF ni une règle. Le plan expire après 15 minutes. Lire sa couverture de file.
-Pour créer : `plan_token` + `wave_ref` d’un plan valide OU `references` exactes + `warehouse`.
-Le serveur résout les références du plan ; elles ne sont pas obligatoires en plus du jeton.
-Un plan absent, expiré ou ambigu exige de le refaire ou de donner le relais myF.
+Pour créer la vague dans myF, donner les références exactes, l’entrepôt et le mode du plan valide.
+Un plan absent, expiré ou ambigu exige de le refaire.
 
 | Stratégie | Usage |
 |---|---|
@@ -71,17 +67,15 @@ Un plan absent, expiré ou ambigu exige de le refaire ou de donner le relais myF
 | `by_zone` | préfixe d'emplacement ; ne pas inventer de zone en stockage chaotique |
 | `by_size` | taille de commande |
 
-La taille d'une proposition ne lève pas la limite d'écriture : 50 commandes
-retenues, lignes et effets entièrement affichés. Réduire un groupe trop large et montrer
-la sélection retenue ; ne pas le découper silencieusement en engagements successifs.
+Garder au plus 50 commandes par vague proposée, lignes entièrement affichées. Réduire un groupe trop large et montrer
+la sélection retenue ; ne pas le découper silencieusement en vagues successives.
 
 ## Responsable, opérateur, chariot et bac
 
 - `myf_prepare_wave` (`action: adjust`, `operator`) change le responsable de vague.
   Il ne choisit pas l'opérateur courant du banc.
-- `myf_prepare_preparation` (`action: set_operator`, `operator`) et
-  `action: set_warehouse`, `warehouse` changent ce contexte : aperçu, nouveau oui citant sa référence et confirmation de la classe renvoyée.
-  Ne pas les lancer pour rendre une lecture possible.
+- Choisir [l’opérateur](parcours-actions.md#prepare-preparation-set-operator) ou [le dépôt](parcours-actions.md#prepare-preparation-set-warehouse)
+  courant se fait dans myF. Ne pas changer ce contexte pour rendre une lecture possible.
 - Les vagues sont partagées ; le banc standard dépend de l'opérateur courant.
   Deux personnes peuvent travailler sur une vague sans se remplacer comme opérateur.
 - Pour organiser le picking par bac : lire mode de préparation, méthode et réglages
@@ -90,8 +84,8 @@ la sélection retenue ; ne pas le découper silencieusement en engagements succe
   Le préparateur attend `picking_method`: default/batch/cluster/barcoded_tote/per_order ;
   `priority`: low/medium/high. Aucun ancien code numérique à envoyer.
 - Un chariot de vague n'est ni un bac associé à une préparation ni un emplacement
-  de rayon. L'affectation du chariot (`assign_cart` / `remove_cart`) est reportée.
-  Écran : Web mobile > préparation > vague > chariot ; sous-écran à vérifier.
+  de rayon. L'affectation du chariot (`assign_cart` / `remove_cart`) se fait
+  dans Web mobile > préparation > vague > chariot ; suivre l’écran affiché.
 - Un bac de préparation identifié utilise `myf_prepare_preparation`
   (`action: assign_bin`, `ids` = préparations lues, `bin`), ou `action: remove_bin`.
   Ces actions exigent leur propre aperçu, un nouveau oui citant sa référence et une relecture. Ne pas substituer
@@ -118,6 +112,6 @@ ces gestes ne vaut annulation de facture, expédition ou étiquette transporteur
 
 ## Écrans à vérifier
 
-Les chemins fins du détail de vague, du Batch helper, de l'éditeur de règles,
-de Schedule, du banc et des réglages restent à vérifier dans myF.
+Vérifier dans myF les chemins fins du détail de vague, du Batch helper, de l'éditeur de règles,
+de Schedule, du banc et des réglages.
 Ne jamais dire « j'ai vérifié vos réglages » à partir de ces seules références.

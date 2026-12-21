@@ -7,13 +7,13 @@ Un contrat présent dans le catalogue ne prouve ni que l'action est possible sur
 
 La connexion de l'utilisateur et la réponse du préparateur sont la seule autorité.
 Lire le mode (lecture seule ou lecture et actions) et les capacités réellement exposées par la connexion.
-Si la connexion ne liste aucun outil `myf_prepare_*` ni `myf_confirm_*`, elle est en lecture seule : ni aperçu ni écriture, suivre [le repli prévu](ecritures.md#replis).
+Sans outil `myf_prepare_*` ni `myf_confirm_*`, proposer le plan et l’écran myF selon [les replis](ecritures.md#replis). Conseiller une reconnexion seulement si le serveur indique « lecture seule ». Si le compte limite les actions, reprendre la raison annoncée.
 Un refus donne sa raison et l'écran du parcours, jamais « fait » ; aucune autre route, classe ou connexion pour le contourner.
 Un jeton absent ou des faits critiques non lus ne permettent aucune confirmation.
 Le pack ne promet aucune action et n'annonce aucune date ni version de disponibilité.
 
-Les **aperçus seuls** des préparateurs restent sans confirmation, même après un oui ou un jeton inattendu.
-Les gestes qui ne figurent pas au catalogue se font dans myF, sans aucune confirmation ; ne pas les annoncer comme bientôt disponibles.
+Les gestes **À faire dans myF** des parcours n’ont ni aperçu ni confirmation, même si un outil liste leur nom ou après un oui.
+Nommer le geste, donner son écran exact, ne pas le remplacer par une autre écriture. De même pour un geste absent du catalogue ; ne pas l’annoncer comme bientôt disponible.
 Aucun accès direct aux routes myF pour contourner une limite, un droit, une action désactivée ou un écran non lu.
 
 ## Lectures et plans
@@ -45,7 +45,7 @@ Aucun accès direct aux routes myF pour contourner une limite, un droit, une act
 | `myf_analyze_stock_health` | Valeur seulement avec prix, devise et base lus ; pas d’historique reconstitué ni de montant d’immobilisation inventé. Reprendre par `warehouse` seulement sur une suite proposée. |
 | `myf_get_automation_rules` | `kind: waves` couvre System et AUTOMATIC_BATCH, même sans channel. Planning/dernier passage ne prouvent pas les commandes captées ; règle, tâche et vague créée restent séparées. |
 | `myf_plan_replenishment` | `quantity: myf_min` couvre les besoins myF. myf_max et projection répondent à d'autres objectifs. `statuses` filtre les besoins sur backorder/lowstock/waiting_for_reception. Plan local valable 15 minutes, sans création de PO. Si les besoins natifs sont lus mais que le contrôle secondaire des commandes fournisseurs est incomplet, garder le plan avec cette réserve distincte. Ne pas déduire un reliquat ou un maximum absent. |
-| `myf_plan_picking_waves` | Plan local 15 minutes à partir d'En stock, même si l'UI propose des masses sur Partial. Rien n'est créé ; limiter ensuite à 50 objets développés, même si la définition permet un plan plus grand. |
+| `myf_plan_picking_waves` | Plan local 15 minutes à partir d'En stock, même si l'UI propose des masses sur Partial. Rien n'est créé : la vague se crée ensuite dans myF. Limiter chaque vague proposée à 50 commandes, même si la définition permet un plan plus grand. |
 
 Les listes avec `limit` borné à 50 ne garantissent pas une lecture totale. `max_lines` d'un plan peut aller à 100 :
 ne pas transformer la limite d'affichage en preuve d'exhaustivité ni en autorisation de confirmer 100 objets.

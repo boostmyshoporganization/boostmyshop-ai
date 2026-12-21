@@ -3,12 +3,12 @@
 ## Qui décide
 
 La connexion et la réponse du préparateur sont la seule autorité : voir [qui décide](outils.md#autorite-preparateur).
-Dire « pas possible via l'assistant pour l'instant » seulement si la réponse du serveur le dit, puis le chemin myF de [ecrans.md](ecrans.md).
+Après un refus, donner la raison du serveur puis le chemin myF de [ecrans.md](ecrans.md).
 
 | Classe | Engagement | Confirmation |
 |---|---|---|
 | 1 | Création ou modification locale réversible, sans effet externe établi : brouillon, note, réglage local autorisé | `myf_confirm_class_1`, seulement pour une action livrée avec un jeton de cette classe. |
-| 2 | Modification physique ou destructive : réception, correction de stock, suppression ou clôture autorisée | `myf_confirm_class_2`, mêmes conditions ; annoncer précisément l'irréversibilité ou l'inverse limité. |
+| 2 | Modification physique ou destructive : réception d’un transfert, suppression ou clôture autorisée | `myf_confirm_class_2`, mêmes conditions ; annoncer précisément l'irréversibilité ou l'inverse limité. |
 | 3 | Effet externe présent ou impossible à exclure | `myf_confirm_class_3` pour une action construite avec aperçu et jeton admissible, après le oui explicite de l’utilisateur habilité qui cite la référence de cet aperçu. Transmettre `preview_ref`, `confirmation_token` et `action_summary` exacts. En cas de refus ou d’accord manquant, donner le plan et l’écran de repli. |
 
 La classe est celle de l'aperçu pour l'action exacte et ses effets induits, jamais celle devinée depuis son nom.
@@ -20,7 +20,7 @@ ni recopier des règles d’accès côté assistant. Un effet externe incertain 
 Une clé masquée, un filtre ignoré ou une projection partielle ne prouvent jamais qu’un effet est désactivé.
 Lire seulement via les outils myF admis ; aucun accès direct au canal.
 Si un signal requis manque dans les projections admises, le montrer non lu et conserver la classe 3.
-Bloquer/débloquer, annuler, réimporter, changer de transporteur et passer un achat à Attendue ont une classe dynamique.
+Passer un achat à Attendue a une classe dynamique.
 
 <a id="accord-ecriture"></a>
 ## Le déroulé
@@ -67,7 +67,7 @@ Après invocation, appliquer la règle du reçu même si myF refuse le droit ; n
 
 | Raison effectivement renvoyée | Ce que dire | Suite complète |
 |---|---|---|
-| Connexion en lecture seule (aucun `myf_prepare_*` ni `myf_confirm_*` listé, ou raison renvoyée) | « Cette connexion est en lecture seule ; rien n'a été modifié. » | Ni aperçu ni écriture : garder l'analyse, donner le plan et l'écran du back-office myF, puis proposer la reconnexion en « Lecture et actions » si l'utilisateur le souhaite. Les anciennes connexions ne changent pas seules. |
+| Mode lecture seule indiqué par le serveur | « Cette connexion est en lecture seule ; rien n'a été modifié. » | Ni aperçu ni écriture : garder l'analyse, donner le plan et l'écran du back-office myF, puis proposer la reconnexion en « Lecture et actions » si l'utilisateur le souhaite. Les anciennes connexions ne changent pas seules. |
 | Droit myF manquant | « Votre utilisateur myF n'a pas le droit [libellé renvoyé]. » | Donner le plan et l'écran ; faire intervenir un utilisateur habilité ou l'administrateur myF. Le rôle décide ; ne pas demander d'identifiants, ne pas proposer la reconnexion en remède ni promettre d'accorder le droit. |
 | Action désactivée pour le compte | « Cette action n'est pas activée pour ce compte ; rien n'a été modifié. » | Fournir le plan et l'écran ; demander à l'administrateur ou au support d'examiner l'activation. Ne pas présenter cela comme un droit utilisateur ni contourner le réglage par un autre outil, une autre classe ou une autre connexion. |
 | Rien à changer | « L'état lu correspond déjà au résultat demandé » ou raison exacte de l'outil | Montrer l'état vérifié et arrêter ; aucun jeton, aucun nouvel accord, aucun doublon. Si l'intention n'est pas satisfaite, donner l'écran pour contrôler le bon objet. |

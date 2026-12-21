@@ -17,7 +17,7 @@ Résoudre d’abord l’identité : ID connu préféré, sinon SKU exact. Puis, 
 
 Classe 3 : nouveau oui explicite de l’utilisateur habilité citant la référence de l’aperçu.
 Si l’utilisateur refuse l’aperçu, arrêter sans confirmation et conserver le plan copiable. Ne pas changer de classe.
-Les écrans du tableau servent à appliquer ou vérifier le plan ; un champ non exploré reste à vérifier dans myF.
+Les écrans du tableau servent à appliquer ou vérifier le plan. Si un champ manque à l’écran, le dire et le faire contrôler dans myF.
 
 ## Actions construites : preuves réelles et limites
 
@@ -28,11 +28,10 @@ Les écrans du tableau servent à appliquer ou vérifier le plan ; un champ non 
 | `myf_prepare_note`, `action: reassign` | Changer le responsable d’une tâche existante ; lire note et identité du collègue. | Ancien/nouvel assigné, même tâche et échéance ; aucun e-mail à l’assigné. | 1 | `myf_find_notes` status all : nouvel assigné et objet lié inchangé. **Écran :** Reports > My organizers / All organizers > [tâche] > Assignee. |
 | `myf_prepare_note`, `action: update` | Corriger titre, commentaire, date ou priorité d’une note identifiée ; lire valeurs actuelles. | Champs avant/après, date sans heure inventée ; aucun changement d’assigné non demandé. | 1 | `myf_find_notes` : valeurs modifiées et identité inchangée. **Écran :** Reports > My organizers / All organizers > [tâche] > Edit. |
 
-## Aperçu seul : aucune confirmation
+## Signalement à Boostmyshop
 
-Un oui, un drapeau ou une classe théorique ne rendent aucune des lignes suivantes exécutable.
-Montrer seulement l’aperçu s’il est disponible, sinon le plan informatif ; aucune mutation ni jeton promis.
+Le brouillon n’envoie rien et ne modifie pas myF. L’envoi suit l’accord sur le texte exact.
 
-| Clé / préparateur | Quand et lecture | Aperçu | Confirmation et repli |
+| Clé / outil | Quand et lecture | Brouillon | Accord et envoi |
 |---|---|---|---|
 | `boostmyshop_feedback:draft` ; `boostmyshop_feedback`, `action: draft` puis `send` | Signal retenu par le guide. Décrire le besoin, l’attendu et l’observé. Recueillir l’exemple, la fréquence et l’impact en suivant [les règles de contenu](ecritures.md#signaler). | Brouillon incomplet : compléter selon les questions renvoyées et refaire `draft`. | Attendre le `confirmation_token` et l’`action_summary` du brouillon complet. Montrer le nouveau texte exact, puis `send` avec jeton et résumé exacts après le oui sur ce texte au tour suivant. Aucune confirmation de classe myF. `status` suit les signalements envoyés. Aucun écran myF : signalement géré par Boostmyshop. |

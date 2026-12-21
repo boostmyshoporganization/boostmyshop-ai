@@ -1,8 +1,8 @@
-# Synchro : reprise réellement montée et écrans
+# Synchro : flux, mappings et gestes manuels
 
 Avant toute action, suivre [le déroulé commun](parcours-actions.md#deroule-commun) et la ligne de l’action ; aucune exécution promise avant l’aperçu.
-Six actions construites : mapping (classe 1) ; resync_item, retry_errors, retry_import, resend_tracking et run_feed (classe 3).
-Aucun autre appel pour contourner un refus.
+Deux actions construites côté canal : mapping (classe 1) et run_feed (classe 3), plus refresh_delivery_status (classe 1) sur l’expédition. Reprendre une erreur ou un import, resynchroniser un objet et renvoyer un suivi : [à faire dans myF](parcours-actions.md#a-faire-dans-myf).
+Aucun autre appel pour contourner un refus ou remplacer un geste.
 
 ## Disponibilité et lancement
 
@@ -19,13 +19,13 @@ Après confirmation, lire le reçu. Pour un mapping, vérifier la correspondance
 | Statut | Même section > Order status mapping ; action et Apply for update distincts du statut |
 | Transporteur publié | Configuration > Shipping confirmation > Carrier code mapping ; distinct du mapping entrant |
 | Ignorer une erreur | `ignore_errors` : relayer le motif si le serveur a refusé. Integrations > [intégration] > Orders not imported > Ignore, puis relire la file dans cet écran après le geste manuel. Sinon, dire « file non relue ». |
-| Marquer une expédition confirmée | `myf_prepare_shipment`, `mark_channel_confirmed` : aperçu seul ; Shipments > Up to date = Yes ; aucun envoi au canal |
+| Marquer une expédition confirmée | Suivre le [geste dans myF](parcours-actions.md#prepare-shipment-mark-channel-confirmed). Le marquage n’envoie rien au canal. |
 | Planification de flux | **Geste d’écran** ; Integrations > Manage integrations > [intégration] > Feeds / Schedule. Horaires/fuseau à vérifier sur le connecteur ; aucune promesse de modifier le planning. |
 | Correction et reprise Fix | Geste d’écran : Items in error > Fix ; aucun appel ni remplacement implicite de toute la table |
 | Stock à renvoyer | Geste d’écran : Inventory sync / Sync Inventory > Force to outdated ; distinct du lancement export |
 | Supprimer erreurs / confirmer avoirs | Gestes d’écran : Items in error / Creditmemos ; garder les preuves |
 
-Les formulaires de mapping restent à vérifier à l’écran. Garder les autres correspondances,
-nommer les contrôles non vérifiés et ne jamais reconstruire une configuration dont les secrets sont masqués.
+Vérifier le formulaire de mapping affiché. Garder les autres correspondances,
+nommer les contrôles non faits et ne jamais reconstruire une configuration dont les secrets sont masqués.
 `retry_import` et `retry_errors` peuvent viser la même erreur order/route : une seule reprise manuelle, jamais les deux.
 Après geste manuel : `myf_get_feed_run` last, santé ciblée et objet métier ; preuve côté canal non lue signalée.

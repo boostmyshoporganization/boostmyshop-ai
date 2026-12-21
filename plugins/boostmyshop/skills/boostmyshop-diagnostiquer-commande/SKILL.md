@@ -13,7 +13,7 @@ description: >-
   des ruptures collectives (boostmyshop-traiter-ruptures) ou un achat (boostmyshop-passer-commandes-fournisseurs).
   Ni recherche inverse de suivi seule, fiche produit ou traduction seule. Inclut le retour client RMA.
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # Diagnostiquer une commande
@@ -67,10 +67,10 @@ de preuve, dire « vague ou banc non relu » ou « documents non lus ».
 | Preuve lue | Cause à annoncer | Suite adaptée |
 |---|---|---|
 | Erreur ou exclusion liée à cette référence | Non importée, avec la raison myF | Corriger la cause côté intégration ; import/retry dans myF |
-| Hold et consigne de retenue | Mise en attente confirmée | Clarifier puis préparer Unhold ; réponse serveur, effets externes et classe dans l'aperçu |
+| Hold et consigne de retenue | Mise en attente confirmée | Clarifier, puis [débloquer dans myF](references/parcours-actions.md#prepare-order-unhold) |
 | Pending sans preuve de paiement | Attente de traitement à vérifier | Lire la règle d'import ; Change to processing dans myF si approprié |
 | Réservation insuffisante dans le bon entrepôt | Attente de stock ou d'allocation | Donner SKU, manque en unités et couverture ; ne pas acheter du stock déjà disponible |
-| Adresse ou transport inadéquat établi | Adresse ou méthode de livraison en cause | Adresse : aperçu de correction ; transport/relais : préparer le changement, effets externes à lire |
+| Adresse ou transport inadéquat établi | Adresse ou méthode de livraison en cause | Adresse : aperçu de correction. Transport ou relais : [à changer dans myF](references/parcours-actions.md#prepare-order-shipping) |
 | Erreur d'étiquette de cette préparation | Génération d'étiquette en échec | Citer la raison, corriger le champ en cause, puis écran de packing |
 | Erreur de confirmation renvoyée pour l’expédition | Échec de confirmation constaté dans le périmètre lu | Lire l’erreur et vérifier l’état dans Integrations > [intégration] > Shipments |
 | Preuves insuffisantes ou contradictoires | Cause non établie | Nommer le contrôle manquant et son écran, sans promettre de correction |
@@ -80,10 +80,10 @@ annulées et les documents natifs, contrôler Overview > ITEMS et Documents selo
 
 ## Étape 4 : préparer la correction ou donner le repli
 
-- Appeler `myf_prepare_order` pour le geste construit demandé : `address`, `complete`, `cancel_lines`,
-  `tag_add`/`tag_remove`, ou à classe dynamique `hold`, `unhold`, `cancel`, `reimport`, `shipping` ; identifiants et champs du geste seulement.
+- Avec aperçu : `myf_prepare_order` pour `address`, `complete`, `cancel_lines`, `tag_add` ou `tag_remove` ; identifiants et champs du geste seulement.
+- **[À faire dans myF](references/parcours-actions.md#a-faire-dans-myf)** : bloquer, débloquer, annuler toute la commande, changer de transporteur, réimporter. Nommer le geste, montrer les données lues et son écran.
+- `cancel_lines` annule certaines unités ; annuler toute la commande se fait dans myF. Si la demande est ambiguë, faire préciser ; ne pas employer l’un pour l’autre.
 - Adresse : champs validés et `address_kind` shipping/billing. Lignes : obtenir l’identité et les unités dans une preuve explicite du préparateur ou dans Overview > ITEMS. Dire « ligne non vérifiée » si elles manquent.
-  Classe dynamique : classe par objet et effets renvoyés ; aucune méthode/relais, identité reconstruite ou étiquette déduite.
 - Retour client : lire le statut et les lignes exposées par `myf_find_returns`. Vérifier la quantité effectivement reçue
   dans Sales > Customer returns > [retour], ou dire « quantité reçue non relue ». Pour agir, suivre le [parcours manuel](references/actions-et-refus.md).
 - À chaque appel, la réponse du serveur fait foi : refus/indisponibilité → raison serveur puis écran des
@@ -92,7 +92,7 @@ annulées et les documents natifs, contrôler Overview > ITEMS et Documents selo
 
 ## Validations
 
-Une validation par engagement : adresse, tags et note → `myf_confirm_class_1` ; clôture disponible → `myf_confirm_class_2`. Les gestes à classe dynamique suivent la classe renvoyée ; classe 3 : nouveau oui explicite de l’utilisateur habilité citant la référence de l’aperçu.
+Une validation par engagement : adresse, tags et note → `myf_confirm_class_1` ; clôture et annulation de lignes → `myf_confirm_class_2`.
 Lire les objets, avant/après, unités, montants et effets. Relayer l’aperçu en trois lignes avec sa référence, puis suivre [l’accord d’écriture](references/ecritures.md#accord-ecriture) et confirmer avec la référence citée, le jeton et le résumé exacts.
 Jeton unique valable 10 minutes ; expiration ou changement impose un nouvel aperçu et un nouveau oui.
 Après un changement, vérifier l’effet attesté par le reçu puis suivre le parcours de l’objet. Pour les tags, utiliser
@@ -111,7 +111,7 @@ En lecture seule, droit manquant, action désactivée ou rien à changer : donne
 et entrepôt | Expédition et canal, avec seulement les faits lus ; une phrase explique ce qui débloque et qui agit.
 Terminer par l'aperçu à valider ou l'écran myF, puis les éléments non lus. Ne montrer aucun nom d'outil ni jeton.
 Exemple fictif de forme : « [Référence] attend une correction d'adresse : [erreur lue]. Le stock est réservé
-dans [entrepôt lu]. Voici la correction locale proposée [avant/après validés]. Confirmez-vous cet aperçu ? »
+dans [entrepôt lu]. Voici la correction locale proposée [avant/après validés]. Répondez « Oui [référence de l’aperçu] ». »
 
 ## Ce qu'il ne faut pas faire
 

@@ -2,7 +2,7 @@
 
 À lire pour vérifier une adresse, départager les causes ou donner une correction applicable.
 Les chemins de l'action renvoyés par le serveur priment les variantes de menu ci-dessous.
-Les libellés sont donnés en anglais. Signaler tout sous-écran non vérifié à l'écran.
+Les libellés sont donnés en anglais. Si un sous-écran diffère, le préciser.
 
 ## Import : absente de préparation ou absente de myF ?
 
@@ -63,8 +63,8 @@ Si un onglet ou un entrepôt n'a pas été lu, marquer cette partie non lue ; ne
 | Reprendre l'étiquette au banc | Sales > Order preparation > In progress > [commande] > Pack ; en mode vagues, ouvrir la préparation de la vague |
 | Voir l'étiquette d'une expédition | Sales > Shipments > [expédition] > Actions ; commande de label selon le compte, ne pas prétendre une lecture sans effet |
 
-Les formulaires de relais, d’emballage et d’étiquettes restent à vérifier à l’écran. Reprendre le `screen` de l’action
-pour préciser le chemin. Si un bouton reste non vérifié, indiquer le menu parent.
+Vérifier à l’écran les formulaires de relais, d’emballage et d’étiquettes. Reprendre le `screen` de l’action
+pour préciser le chemin. Si un bouton n’apparaît pas, indiquer le menu parent.
 
 ## Expédition, suivi et annulation impossible
 
@@ -81,4 +81,4 @@ Lire le suivi et l’état de livraison via `myf_find_shipments`. Vérifier le m
 | Marchandise déjà expédiée à retourner | Quantités expédiées et parcours RMA adapté ; avoir et remboursement distincts | Sales > Orders > [commande] > RMA / Customer Returns ; création de retour hors de ce diagnostic |
 
 Ne pas confondre expédition, colis physique et numéro de suivi. Aucun total de colis déduit du nombre d'expéditions.
-Pas de promesse de livraison ni de renvoi du suivi pendant la lecture ; ces envois ne passent par aucune confirmation de classe 3.
+Pas de promesse de livraison ni de renvoi du suivi pendant la lecture ; renvoyer un suivi se fait dans myF.

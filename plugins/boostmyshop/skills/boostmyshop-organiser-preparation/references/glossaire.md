@@ -42,6 +42,6 @@ Vérifier l'effet d'une action ou une valeur du compte dans l'aperçu, le reçu 
 | Picking par chariot | Prélèvement par chariot | Cluster picking | Bacs de commandes, pas emplacements de rayon. |
 | Picking par bac scanné | Bac code-barres | Barcoded tote picking | Bac du poste distinct du chariot de vague. |
 | Douchette, scanette | Lecteur de code-barres | Barcode scanner / PDA | Un scan de mission peut écrire du stock. |
-| Mission | Mission de picking | Picking mission | Différente du scan Barcode inventory. |
+| Mission | Mission de collecte | Picking mission | Différente du scan Barcode inventory. |
 | Emballage, mise en colis | Emballer / Valider | Pack / Packing / Commit packing | Peut générer facture, étiquette et notifications. |
 | Impression auto | Impression automatique | AutoPrint / AutoPrint Web | Downloaded ne prouve pas l'impression physique. |
