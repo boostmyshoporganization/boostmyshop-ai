@@ -11,7 +11,7 @@ description: >-
   pas pour du marketing Boostmyshop, myPricing, myWebPOS seul, une traduction seule ou une question sans
   lien avec le serveur MCP Boostmyshop.
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # Choisir la bonne marche à suivre
@@ -65,7 +65,7 @@ Si la skill métier n'est pas installée, le dire ; donner les lectures possible
 | Statut d'un PO nommé | `myf_read_purchase_orders`, `view: detail` → statut, lignes ou réceptions demandées → brouillon, attendu et réception distincts. |
 | Retrouver une commande par un suivi | `myf_find_shipments`, `tracking_number` → expédition et commande liées → référence lue, aucun nom client. |
 | Un indicateur de ventes ou d'expédition | `myf_read_orders`, `view: sales`, ou `myf_analyze_shipping_performance` → période, devise, base et limites → résultat qualifié, sans lancer un bilan guidé absent du pack. |
-| Mot d'écran ou chemin seulement | [Glossaire](references/glossaire.md) et [écrans](references/ecrans.md) → sens et niveau de preuve → explication sans consulter inutilement le compte. |
+| Mot d'écran ou chemin seulement | [Glossaire](references/glossaire.md) et [écrans](references/ecrans.md) → sens et chemin → explication sans consulter inutilement le compte. |
 
 Si la lecture révèle un problème à résoudre, suivre la skill métier ; ne pas empiler des appels sans diagnostic.
 
@@ -79,13 +79,13 @@ Sans preuve suffisante : « stock passé exact non calculable avec les données 
 
 Charger le métier du tableau pour toute écriture, même simple, puis sa référence `parcours-actions.md`.
 Lire [l’autorité du préparateur](references/outils.md#autorite-preparateur) et [les écritures](references/ecritures.md).
-**Vérifier d’abord les outils de la connexion :** aucun `myf_prepare_*` ni `myf_confirm_*` listé = connexion en lecture seule.
-Pour une opération myF en lecture seule, donner le plan et l’écran du back-office. Proposer la reconnexion en « Lecture et actions » si l’utilisateur le souhaite.
+**Vérifier d’abord les outils de la connexion.** Sans outil de préparation ni de confirmation, proposer le plan et l’écran myF.
+Conseiller une reconnexion seulement si le serveur indique « lecture seule ». Si le compte limite les actions, reprendre la raison annoncée.
 **Action construite : préparer sans effet**, puis suivre la réponse du serveur, qui fait foi.
 Refus/indisponibilité : raison renvoyée puis écran du métier ; aucune confirmation proposée.
 Avec jeton admissible : [trois lignes au plus](references/ecritures.md#apercu-trois-lignes),
 nouveau oui citant la référence de l’aperçu, confirmation de la classe renvoyée puis reçu et relecture. Suivre [l’accord d’écriture](references/ecritures.md#accord-ecriture).
-**Aperçus myF seuls :** s’arrêter à la présentation. Pour un geste manuel, indiquer l’écran du back-office.
+**À faire dans myF :** certains gestes n’ont aucun aperçu, par exemple bloquer ou annuler toute une commande, changer son transporteur, créer une vague, réceptionner un achat, corriger un stock ou reprendre un import. Nommer le geste, donner l’écran du métier et ne pas le remplacer par une autre écriture.
 Le signalement suit son propre parcours d’accord ci-dessous.
 Pour un refus, continuer les lectures permises et fournir le repli du métier. Ne pas changer d’utilisateur ni de route.
 

@@ -7,13 +7,13 @@ Un contrat présent dans le catalogue ne prouve ni que l'action est possible sur
 
 La connexion de l'utilisateur et la réponse du préparateur sont la seule autorité.
 Lire le mode (lecture seule ou lecture et actions) et les capacités réellement exposées par la connexion.
-Si la connexion ne liste aucun outil `myf_prepare_*` ni `myf_confirm_*`, elle est en lecture seule : ni aperçu ni écriture, suivre [le repli prévu](ecritures.md#replis).
+Sans outil `myf_prepare_*` ni `myf_confirm_*`, proposer le plan et l’écran myF selon [les replis](ecritures.md#replis). Conseiller une reconnexion seulement si le serveur indique « lecture seule ». Si le compte limite les actions, reprendre la raison annoncée.
 Un refus donne sa raison et l'écran du parcours, jamais « fait » ; aucune autre route, classe ou connexion pour le contourner.
 Un jeton absent ou des faits critiques non lus ne permettent aucune confirmation.
 Le pack ne promet aucune action et n'annonce aucune date ni version de disponibilité.
 
-Les **aperçus seuls** des préparateurs restent sans confirmation, même après un oui ou un jeton inattendu.
-Les gestes qui ne figurent pas au catalogue se font dans myF, sans aucune confirmation ; ne pas les annoncer comme bientôt disponibles.
+Les gestes **À faire dans myF** des parcours n’ont ni aperçu ni confirmation, même si un outil liste leur nom ou après un oui.
+Nommer le geste, donner son écran exact, ne pas le remplacer par une autre écriture. De même pour un geste absent du catalogue ; ne pas l’annoncer comme bientôt disponible.
 Aucun accès direct aux routes myF pour contourner une limite, un droit, une action désactivée ou un écran non lu.
 
 ## Lectures et plans
@@ -37,6 +37,6 @@ celle prévue au contrat ; certaines actions ont une **classe dynamique** : la c
 
 | Préparateur | Actions sélectionnées (classe) | Piège restant |
 |---|---|---|
-| `myf_prepare_purchase_order` | create_draft (1), cancel (2), complete (2), eta (1), add_line (1), update_line (1), delete_line (1), receive (2) | `create_draft` accepte un plan_token ou supplier+lines, jusqu’à 100 lignes par brouillon. `receive` accepte jusqu’à 50 lignes par appel. Respecter la limite renvoyée. Relire les unités, colis et réceptions. Passage à Attendue (expected) à classe dynamique. Notification fournisseur dans l’écran myF uniquement. |
+| `myf_prepare_purchase_order` | create_draft (1), cancel (2), complete (2), eta (1), add_line (1), update_line (1), delete_line (1), expected (classe dynamique) | `create_draft` accepte un plan_token ou supplier+lines, jusqu’à 100 lignes par brouillon. Respecter la limite renvoyée. `expected` passe l’achat à Attendue. Réception et notification du fournisseur se font dans myF. |
 | `myf_prepare_supplier` | associate_product (1), terms (1) | Association et conditions distinctes des notifications. |
-| `myf_prepare_free_reception` | create (1), scan (1), receive (2) | Scan en unités ; receive applique le stock. Vérifier l’allocation à la commande fournisseur séparément. |
+| `myf_prepare_free_reception` | create (1), scan (1) | Scan en unités, sans entrée en stock : elle se fait dans myF. Vérifier l’allocation à la commande fournisseur séparément. |

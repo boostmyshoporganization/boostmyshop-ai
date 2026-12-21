@@ -7,7 +7,7 @@
 | « C'est la dernière erreur du compte » | `which: last_with_errors` examine les exécutions récentes, cinq au maximum. | Dire « dernière exécution avec erreurs parmi les dernières exécutions lues, cinq au maximum ». Si le nombre effectivement lu est fourni, le reprendre. Distinguer incident ancien et courant. |
 | « 12 erreurs = 12 commandes » | Références distinctes, types d'objets et tentatives | Compter séparément messages, références et ignorés ; ne pas additionner sans dédoublonnage vérifié. |
 | « Ignoré = corrigé » | Items ignored, statut source et règle | Une exclusion peut être voulue. Ignorer ou supprimer ne corrige rien. |
-| « Réessayer ne fait que télécharger » | Type réel et règles appliquées lors de la reprise | Une reprise peut facturer, engager le stock, notifier ou écrire au canal ; suivre [le déroulé commun](parcours-actions.md#deroule-commun). |
+| « Réessayer ne fait que télécharger » | Type réel et règles appliquées lors de la reprise | Une reprise peut facturer, engager le stock, notifier ou écrire au canal. La faire dans [l’écran myF indiqué](parcours-actions.md#a-faire-dans-myf), puis vérifier le résultat. |
 | « Le flux n'a pas démarré, je relance » | Scheduled / Running, file et dernière exécution | Une mise en file n'est pas un démarrage. Ne pas empiler les tentatives ; Feed History, puis support si nécessaire. |
 | « Le flux affiche succès, c'est réparé » | Objet importé/actualisé et résultat canal | Un succès affiché ne prouve pas le résultat métier. Vérifier l'objet importé ou publié. |
 | « System est mon canal » | Type d'intégration, boutique et intégration marchande | Présenter System/Cron comme technique ; ne pas le compter comme canal de vente. |

@@ -1,16 +1,17 @@
 # Où agir dans Boostmyshop
 
 Chemins par métier, libellés anglais entre parenthèses. Mots du marchand : [glossaire.md](glossaire.md).
-Pour un chemin non vérifié à l'écran, indiquer le niveau de menu connu et préciser ce qu'il reste à vérifier.
+Si un libellé diffère à l'écran, indiquer le niveau de menu connu et préciser le réglage à vérifier.
+Préparation de commandes et Manifest se trouvent sous Expédier (Shipping) ou Ventes (Sales) selon l’affichage de myF.
 Un bouton visible ne prouve ni le droit d'agir ni la disponibilité de l'action via votre assistant IA.
-Une preuve nouvelle dans l’écran actuel prime ces réserves ; ne copier aucun contenu de ligne client.
+L’écran actuel prime ces indications ; ne copier aucun contenu de ligne client.
 
 ## Point du jour
 
-| Besoin | Chemin français (anglais) | Preuve / réserve |
+| Besoin | Chemin français (anglais) | À vérifier dans l’écran |
 |---|---|---|
-| État des intégrations | Intégrations (Integrations) | grille vue ; horaires et liste complète des flux non explorés. |
-| Charge de préparation | Ventes > Préparation de commandes (Sales > Order preparation) | onglets de file et de vagues vus ; mode conditionnel. |
-| Arrivages et retards | Achats > Commandes fournisseurs (Purchasing > Purchase orders) | grille vue, filtres ETA, Warehouse et Status. |
-| Tâches personnelles ou équipe | Rapports > Mes organisateurs / Tous les organisateurs (Reports > My organizers / All organizers) | grilles vues ; formulaires et actions non explorés. |
-| Accueil global | Accueil (Dashboard) | Compteurs et réglages actuels non vérifiés à l'écran. |
+| État des intégrations | Intégrations (Integrations) | Ouvrir la fiche pour les horaires et la liste complète des flux. |
+| Charge de préparation | Ventes > Préparation de commandes (Sales > Order preparation) | Onglets de file et de vagues séparés, selon le mode de préparation. |
+| Arrivages et retards | Achats > Commandes fournisseurs (Purchasing > Purchase orders) | Filtrer par ETA, Warehouse et Status. |
+| Tâches personnelles ou équipe | Rapports > Mes organisateurs / Tous les organisateurs (Reports > My organizers / All organizers) | Ouvrir la tâche pour vérifier ses champs. |
+| Accueil global | Accueil (Dashboard) | Vérifier les compteurs et le périmètre affichés. |

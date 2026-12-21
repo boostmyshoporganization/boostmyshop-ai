@@ -3,12 +3,12 @@
 ## Qui décide
 
 La connexion et la réponse du préparateur sont la seule autorité : voir [qui décide](outils.md#autorite-preparateur).
-Dire « pas possible via l'assistant pour l'instant » seulement si la réponse du serveur le dit, puis le chemin myF de [ecrans.md](ecrans.md).
+Après un refus, donner la raison du serveur puis le chemin myF de [ecrans.md](ecrans.md).
 
 | Classe | Engagement | Confirmation |
 |---|---|---|
 | 1 | Création ou modification locale réversible, sans effet externe établi : brouillon, note, réglage local autorisé | `myf_confirm_class_1`, seulement pour une action livrée avec un jeton de cette classe. |
-| 2 | Modification physique ou destructive : réception, correction de stock, suppression ou clôture autorisée | `myf_confirm_class_2`, mêmes conditions ; annoncer précisément l'irréversibilité ou l'inverse limité. |
+| 2 | Modification physique ou destructive : réception d’un transfert, suppression ou clôture autorisée | `myf_confirm_class_2`, mêmes conditions ; annoncer précisément l'irréversibilité ou l'inverse limité. |
 | 3 | Effet externe présent ou impossible à exclure | `myf_confirm_class_3` pour une action construite avec aperçu et jeton admissible, après le oui explicite de l’utilisateur habilité qui cite la référence de cet aperçu. Transmettre `preview_ref`, `confirmation_token` et `action_summary` exacts. En cas de refus ou d’accord manquant, donner le plan et l’écran de repli. |
 
 La classe est celle de l'aperçu pour l'action exacte et ses effets induits, jamais celle devinée depuis son nom.
@@ -20,32 +20,21 @@ ni recopier des règles d’accès côté assistant. Un effet externe incertain 
 Une clé masquée, un filtre ignoré ou une projection partielle ne prouvent jamais qu’un effet est désactivé.
 Lire seulement via les outils myF admis ; aucun accès direct au canal.
 Si un signal requis manque dans les projections admises, le montrer non lu et conserver la classe 3.
-Bloquer/débloquer, annuler, réimporter, changer de transporteur et passer un achat à Attendue ont une classe dynamique.
+Passer un achat à Attendue a une classe dynamique.
 
-## Gestes à classe dynamique
+## Gestes de commande à faire dans myF : précautions
 
-L’aperçu relit lui-même état, moteur/intégration, réglages, hooks et notifications différées. Il explique
-**par objet** le cas retenu, les signaux et leurs sources datées : absence prouvée → classe locale ;
-effet présent ou non lu/incertain → classe 3.
+Bloquer, débloquer, annuler toute la commande, changer de transporteur et réimporter se font à l’écran du parcours.
+Avant le geste, montrer ces points ; après, relire comme l’indique le parcours.
 
-### Gestes de commande : relecture et signaux à expliquer dans l’aperçu
-
-| Geste | Outil / action | Classe locale seulement si absence d’effet externe prouvée | Relecture |
-|---|---|---|---|
-| Bloquer (Hold) | `myf_prepare_order`, `action: hold`, `ids` | classe 1, sinon classe 3 | `myf_read_orders` detail : état, statut et réservations |
-| Débloquer | Même outil, `action: unhold`, `ids` | classe 1, sinon classe 3 | Même détail ; ne pas confondre déblocage et passage Processing |
-| Annuler la commande | Même outil, `action: cancel`, `ids` | classe 2, sinon classe 3 | Même détail : restant à expédier et réservations exposés. Compteur annulé dans le reçu ou Sales > Orders > [commande] > Overview > ITEMS. Sinon « unités annulées non relues ». |
-| Réimporter une commande existante | Même outil, `action: reimport`, `ids` | classe 2, sinon classe 3 | Référence et identité renvoyées, détail reconstruit ; aucune identité devinée |
-| Changer transporteur/relais | Même outil, `action: shipping`, `ids`, `shipping_method` et `pickup_point` si concerné | classe 1, sinon classe 3 | Libellé transporteur et expédition dans le détail. Méthode exacte et relais dans le reçu ou Sales > Orders > [commande] > Overview > Shipping. Sinon « méthode exacte ou relais non relu ». |
-
-- **Hold / Unhold / Cancel** : état et statut distincts, préparation, intégration liée et hooks applicables.
+- **Bloquer, débloquer, annuler** : état et statut distincts, préparation et intégration liée.
   Sur une boutique PrestaShop, vérifier l’effet du blocage, du déblocage ou de l’annulation sur le statut,
-  l’historique distant et l’e-mail. Pour un déblocage, lire aussi le statut restauré et les effets annoncés par l’aperçu.
-- **Shipping** : méthode/relais, expédition en cours, étiquette et listeners applicables. Le chemin standard
+  l’historique distant et l’e-mail. Pour un déblocage, relire aussi le statut restauré.
+- **Changer de transporteur** : méthode/relais, expédition en cours et étiquette. Le chemin standard
   local ne régénère pas l’étiquette ; une personnalisation inconnue rend l’effet incertain. Aucun label pour tester.
-- **Reimport** : capacité de l’intégration, payload/règles d’import et protections facture/expédition/split/préparation.
+- **Réimporter** : capacité de l’intégration, payload/règles d’import et protections facture/expédition/split/préparation.
   Montrer suppression avant recréation, nouvel identifiant possible et effets de facturation/expédition/notification.
-  Ne pas lancer l’import pour découvrir ses effets. Après confirmation, relire la nouvelle identité et vérifier
+  Ne pas lancer l’import pour découvrir ses effets. Après le geste, relire la nouvelle identité et vérifier
   la disparition de l’ancienne ; sans preuve, résultat non vérifié, aucun second import automatique.
 
 <a id="accord-ecriture"></a>
@@ -93,7 +82,7 @@ Après invocation, appliquer la règle du reçu même si myF refuse le droit ; n
 
 | Raison effectivement renvoyée | Ce que dire | Suite complète |
 |---|---|---|
-| Connexion en lecture seule (aucun `myf_prepare_*` ni `myf_confirm_*` listé, ou raison renvoyée) | « Cette connexion est en lecture seule ; rien n'a été modifié. » | Ni aperçu ni écriture : garder l'analyse, donner le plan et l'écran du back-office myF, puis proposer la reconnexion en « Lecture et actions » si l'utilisateur le souhaite. Les anciennes connexions ne changent pas seules. |
+| Mode lecture seule indiqué par le serveur | « Cette connexion est en lecture seule ; rien n'a été modifié. » | Ni aperçu ni écriture : garder l'analyse, donner le plan et l'écran du back-office myF, puis proposer la reconnexion en « Lecture et actions » si l'utilisateur le souhaite. Les anciennes connexions ne changent pas seules. |
 | Droit myF manquant | « Votre utilisateur myF n'a pas le droit [libellé renvoyé]. » | Donner le plan et l'écran ; faire intervenir un utilisateur habilité ou l'administrateur myF. Le rôle décide ; ne pas demander d'identifiants, ne pas proposer la reconnexion en remède ni promettre d'accorder le droit. |
 | Action désactivée pour le compte | « Cette action n'est pas activée pour ce compte ; rien n'a été modifié. » | Fournir le plan et l'écran ; demander à l'administrateur ou au support d'examiner l'activation. Ne pas présenter cela comme un droit utilisateur ni contourner le réglage par un autre outil, une autre classe ou une autre connexion. |
 | Rien à changer | « L'état lu correspond déjà au résultat demandé » ou raison exacte de l'outil | Montrer l'état vérifié et arrêter ; aucun jeton, aucun nouvel accord, aucun doublon. Si l'intention n'est pas satisfaite, donner l'écran pour contrôler le bon objet. |

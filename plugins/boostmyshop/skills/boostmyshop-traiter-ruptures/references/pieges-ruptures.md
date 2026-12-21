@@ -17,7 +17,7 @@ Vérifier chaque piste sur les données de la commande ou du produit avant de re
 | « Seuil 5, idéal 20 : il suffit de soustraire » | `myf_plan_replenishment` avec le bon dépôt et `quantity` ; reprendre besoin, appro et arrondi lus | réservations, entrées attendues, MOQ et colisage modifient le résultat |
 | « Produit absent des besoins = rien à acheter » | lire produit, seuils, association active, entrepôt, achats et filtres Purchasing > Replenishment | zéro/zéro après longue rupture ou des filtres peuvent masquer le produit |
 | « Besoin disparu avant réception = bug certain » | lire achats attendus, transferts et calcul des seuils ; donner ce qui reste non lu | un appro attendu peut changer le besoin avant l'entrée physique |
-| « Besoin absent après annulation PO : supprimer la PO » | Contrôler le statut, l'entrepôt et les filtres du besoin. Ne pas supprimer automatiquement. | Une suppression ne garantit pas que le besoin réapparaisse. |
+| « Besoin absent après annulation PO : supprimer la PO » | Contrôler le statut, l'entrepôt et les filtres du besoin. Ne pas supprimer automatiquement ; la suppression se fait dans myF. | Une suppression ne garantit pas que le besoin réapparaisse. |
 | « Toutes les commandes Bloquées comptent dans les besoins » | lire le manque et les commandes incluses. Signaler toute règle de correspondance ou de calcul non lue. | On hold et Backorder désignent des situations différentes. |
 | « Couvert en retard : racheter » | `myf_read_purchase_orders` (`view: search`, `late_only: true`, `sku`) puis détail et tâche de relance | l'achat initial peut toujours arriver |
 | « PO open : le stock va arriver » | lire statut expected, destination et reliquat ; Draft n'est pas Expected | open peut inclure des brouillons non attendus |

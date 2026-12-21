@@ -14,7 +14,7 @@ description: >-
   (boostmyshop-passer-commandes-fournisseurs). Un bilan historique, une fiche produit, une liste
   de retours, la configuration du compte ou une traduction seuls ne déclenchent pas ce skill.
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # Faire le point du jour
@@ -95,7 +95,7 @@ Classer sur les preuves lues, puis donner jusqu'à trois priorités : cause → 
 
 Une tâche peut être préparée sans modifier myF : `myf_prepare_note` (`action: create`, `object_type`,
 `object_ref`, `title` ; échéance et assigné seulement s'ils sont établis). Voir [actions-et-refus.md](references/actions-et-refus.md).
-Libérer ou relancer suit le parcours commande/synchro : appeler le préparateur construit, puis lire sa réponse actuelle.
+Libérer une commande ou reprendre un import se fait dans myF : suivre le parcours commande ou synchro, donner son écran, puis relire le résultat.
 Tags demandés : parcours commande, classe 1 puis relecture.
 
 ## Validations
@@ -104,7 +104,7 @@ Une validation par engagement Organizer : aperçu en trois lignes → nouveau «
 `myf_confirm_class_1` → `myf_find_notes` sur l'objet, avec `status: all` si la tâche vient d'être close.
 L'aperçu donne objets, changements, quantités/montants concernés, effets et réversibilité. Suivre [l’accord d’écriture](references/ecritures.md#accord-ecriture) avec référence citée, jeton et résumé exacts.
 Jeton unique valable 10 minutes ; aperçu périmé ou changé : nouvel aperçu et nouveau oui.
-Aucune confirmation de classe 3 pendant un bilan ; une reprise exige le parcours synchro et ses conditions propres. En cas de refus, appliquer la référence :
+Aucune confirmation de classe 3 pendant un bilan ; une reprise se fait dans myF selon le parcours synchro. En cas de refus, appliquer la référence :
 lecture seule, droit myF manquant, action désactivée, rien à changer ou résultat inconnu ont des suites distinctes.
 
 Écart outil/écran non expliqué ou besoin non couvert : après la réponse, suivre « Signaler » dans `boostmyshop-guide` ; une seule proposition par sujet.

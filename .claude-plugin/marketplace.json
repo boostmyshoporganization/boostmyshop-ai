@@ -13,7 +13,7 @@
       "displayName": "Boostmyshop",
       "source": "./plugins/boostmyshop",
       "description": "Boostmyshop MCP connector and seven operations skills that help your AI assistant read e-commerce fulfillment data, explain what is blocking, and prepare only the actions your connection allows: daily review, picking waves, stock-outs, purchasing, order diagnosis, and channel sync.",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "author": {
         "name": "Boostmyshop",
         "url": "https://www.boostmyshop.com"

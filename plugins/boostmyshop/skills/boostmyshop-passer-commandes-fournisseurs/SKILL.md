@@ -12,7 +12,7 @@ description: >-
   un transfert interne (boostmyshop-traiter-ruptures), un retour client, une note seule
   ou un bilan d'activité : orienter vers le métier concerné ou boostmyshop-guide.
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # Passer les commandes fournisseurs
@@ -83,35 +83,32 @@ Relire le statut dans le détail du PO. Pour la notification, utiliser une preuv
 
 `myf_read_purchase_orders` (`view: search`, `status: expected`, `late_only: true` pour les retards ; `eta_from`,
 `eta_to` pour une période), puis `view: detail`, `reference` pour la date prévue, l’entrepôt et le reliquat.
-Appeler `myf_prepare_purchase_order` (`action: eta`, `ids`, `eta`, `tracking_number` selon la demande).
-Refus/indisponibilité : raison serveur puis [PO] > General > Estimated time of arrival, champ suivi à vérifier.
-Après l’aperçu, le nouveau oui citant sa référence et la confirmation, relire la date dans le détail. Pour le suivi, utiliser l’avant/après de
-l’aperçu puis l’effet attesté par le reçu, ou contrôler Purchasing > Purchase orders > [PO] > General.
+Pour une nouvelle date, appeler `myf_prepare_purchase_order` (`action: eta`, `ids`, `eta`, `tracking_number` facultatif).
+Refus ou indisponibilité : donner la raison. Date : [PO] > General > Estimated time of arrival. Suivi seul : [PO] > Miscellaneous > Shipping.
+Après l’aperçu, un nouveau oui citant sa référence et la confirmation, relire la date dans le détail.
+Pour le suivi, comparer l’avant/après de l’aperçu à l’effet attesté par le reçu ou vérifier [PO] > Miscellaneous > Shipping.
 Faute de preuve, dire « suivi non relu ».
 
 ## Étape 6 : réceptionner ce qui est réellement arrivé
 
 Lire détail PO avec lignes/réceptions, `myf_find_receptions` (`kind: po_receptions`) et stock produit si utile.
-- Appeler `myf_prepare_purchase_order` (`action: receive`, `ids`, `warehouse`, `lines` avec `line_id`,
-  `quantity_packs`, `pack_qty`, `quantity` cohérentes lues). Limiter à 50 lignes par appel et suivre la borne renvoyée.
-  Vérifier le périmètre exact de l’aperçu, y compris les défectueux, lots et séries nécessaires. Garder les quantités lues.
-- Si refus/indisponibilité : raison serveur puis [PO] > Receive. Sinon montrer effet physique et reliquat,
-  obtenir le nouveau oui citant la référence de l’aperçu, confirmer la classe renvoyée (souvent 2) puis relire PO, réceptions et stock. Aucun inverse complet ni succès anticipé.
+- [Réceptionner le PO](references/parcours-actions.md#prepare-purchase-order-receive) est à faire dans myF. Montrer la liste à saisir :
+  colis, unités, défectueux, lots et séries nécessaires. Après le geste, relire PO, réceptions et stock du dépôt concerné.
 - Reliquat abandonné : préparateur `complete` ou `cancel` si demandé, aperçu et accord distincts ; pas de réception fictive.
   Refus : raison serveur puis [PO] > General > Status > Complete / Canceled.
-- Réception libre : appeler `myf_prepare_free_reception` avec `create`, `scan` ou `receive` selon le besoin et les
-  [parcours](references/parcours-actions.md). Scan additif ≠ stock reçu ; refus serveur puis écran Free receptions.
+- Pour une réception libre, préparer la création ou le scan en unités avec `myf_prepare_free_reception`. Pour [entrer le stock](references/parcours-actions.md#prepare-free-reception-receive),
+  ouvrir Purchasing > Free receptions > [réception] > Scan Products > Save, sans y rescanner les unités déjà scannées par votre assistant IA : elles compteraient deux fois. Relire statut et stock du dépôt.
 - Retour fournisseur : indiquer Purchasing > Supplier return > Create pour la saisie manuelle.
   Relire la référence et le statut avec `myf_find_receptions` (`kind: supplier_returns`). Contrôler les unités dans Purchasing > Supplier return > [retour]. Sinon, dire « unités non relues ».
 
 ## Validations et refus
 
-Une validation par engagement : brouillon/lignes, ETA/suivi, réception, clôture. Jamais une validation par lecture.
+Une validation par engagement : brouillon/lignes, ETA/suivi, clôture. Jamais une validation par lecture. La réception se fait dans myF.
 Lire objets, fournisseur/entrepôt, avant/après, colis et unités, montant HT/devise, effets et réversibilité ;
 relayer les trois lignes utiles avec la référence de l’aperçu. Suivre [l’accord d’écriture](references/ecritures.md#accord-ecriture).
 Avec aperçu et jeton admissible, utiliser `myf_confirm_class_1`, `myf_confirm_class_2` ou `myf_confirm_class_3`,
 selon la classe renvoyée, après le nouveau oui citant la référence de l’aperçu. En classe 3, le oui vient de l’utilisateur habilité. Recopier `preview_ref`, `confirmation_token` et `action_summary`. Jeton à usage unique, valable 10 minutes. Après expiration ou changement de périmètre, refaire l’aperçu et obtenir un nouvel accord.
-Résultat partiel ou inconnu : lectures seules, « état inconnu, vérifier dans myF » ; aucun nouvel essai implicite.
+Après un incident, annoncer d’abord le refus ou la réponse perdue. Résultat partiel : préciser les effets vérifiés et ce qui reste à contrôler. Résultat inconnu : le dire et indiquer l’écran myF. Relire sans rejouer.
 
 Lecture seule, droit myF manquant, action désactivée ou rien à changer : appliquer [les quatre replis](references/ecritures.md#replis) avec le plan et l'écran de l'étape.
 Contrôle non lu ou sélection partielle : nommer le manque ; compléter la lecture ou donner l'écran ; aucun jeton exploitable.
@@ -123,7 +120,7 @@ Contrôle non lu ou sélection partielle : nommer le manque ; compléter la lect
 « À [heure], [entrepôt/périmètre] : [besoin lu et limites]. » Puis tableau fournisseur/PO, SKU, besoin en unités,
 colis × colisage, montant HT/devise, ETA prévue, suite. Séparer fait, aperçu à valider et passage dans myF.
 Exemple fictif : « Plan de brouillon : 3 colis de 6, soit 18 unités ; 72 EUR HT ; aucune notification.
-Si le serveur refuse, expliquer sa raison puis donner Create New Purchase Order ; sinon soumettre l’aperçu à l’accord. » Terminer par les données non lues et leur raison, sans noms d'outils.
+Si le serveur refuse, expliquer sa raison puis donner Create New Purchase Order ; sinon montrer l’aperçu et demander « Oui [référence de l’aperçu] ». » Terminer par les données non lues et leur raison, sans noms d'outils.
 
 ## Ce qu'il ne faut pas faire
 

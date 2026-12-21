@@ -7,13 +7,13 @@ Un contrat présent dans le catalogue ne prouve ni que l'action est possible sur
 
 La connexion de l'utilisateur et la réponse du préparateur sont la seule autorité.
 Lire le mode (lecture seule ou lecture et actions) et les capacités réellement exposées par la connexion.
-Si la connexion ne liste aucun outil `myf_prepare_*` ni `myf_confirm_*`, elle est en lecture seule : ni aperçu ni écriture, suivre [le repli prévu](ecritures.md#replis).
+Sans outil `myf_prepare_*` ni `myf_confirm_*`, proposer le plan et l’écran myF selon [les replis](ecritures.md#replis). Conseiller une reconnexion seulement si le serveur indique « lecture seule ». Si le compte limite les actions, reprendre la raison annoncée.
 Un refus donne sa raison et l'écran du parcours, jamais « fait » ; aucune autre route, classe ou connexion pour le contourner.
 Un jeton absent ou des faits critiques non lus ne permettent aucune confirmation.
 Le pack ne promet aucune action et n'annonce aucune date ni version de disponibilité.
 
-Les **aperçus seuls** des préparateurs restent sans confirmation, même après un oui ou un jeton inattendu.
-Les gestes qui ne figurent pas au catalogue se font dans myF, sans aucune confirmation ; ne pas les annoncer comme bientôt disponibles.
+Les gestes **À faire dans myF** des parcours n’ont ni aperçu ni confirmation, même si un outil liste leur nom ou après un oui.
+Nommer le geste, donner son écran exact, ne pas le remplacer par une autre écriture. De même pour un geste absent du catalogue ; ne pas l’annoncer comme bientôt disponible.
 Aucun accès direct aux routes myF pour contourner une limite, un droit, une action désactivée ou un écran non lu.
 
 ## Lectures et plans
@@ -28,7 +28,7 @@ Aucun accès direct aux routes myF pour contourner une limite, un droit, une act
 | `myf_find_waves` | `status_group: all` = tous statuts, pas l'onglet All batches (terminées). Un libellé trouvé sur une page partielle ne prouve pas l'unicité : obtenir le numéro avant une action. Avancement = part expédiée, pas part prélevée. |
 | `myf_find_orders_at_risk` | Risque calculé avec hypothèses lues ; ETA inconnue ne couvre pas la commande. Ne pas transformer le risque en retard certain de l'équipe. |
 | `myf_get_automation_rules` | `kind: waves` couvre System et AUTOMATIC_BATCH, même sans channel. Planning/dernier passage ne prouvent pas les commandes captées ; règle, tâche et vague créée restent séparées. |
-| `myf_plan_picking_waves` | Plan local 15 minutes à partir d'En stock, même si l'UI propose des masses sur Partial. Rien n'est créé ; limiter ensuite à 50 objets développés, même si la définition permet un plan plus grand. |
+| `myf_plan_picking_waves` | Plan local 15 minutes à partir d'En stock, même si l'UI propose des masses sur Partial. Rien n'est créé : la vague se crée ensuite dans myF. Limiter chaque vague proposée à 50 commandes, même si la définition permet un plan plus grand. |
 
 Les listes avec `limit` borné à 50 ne garantissent pas une lecture totale. `max_lines` d'un plan peut aller à 100 :
 ne pas transformer la limite d'affichage en preuve d'exhaustivité ni en autorisation de confirmer 100 objets.
@@ -40,7 +40,7 @@ celle prévue au contrat ; certaines actions ont une **classe dynamique** : la c
 
 | Préparateur | Actions sélectionnées (classe) | Piège restant |
 |---|---|---|
-| `myf_prepare_order` | address (1), complete (2), cancel_lines (2), tag_add (1), tag_remove (1) | hold, unhold, cancel, reimport et shipping ont une classe dynamique, donnée par l’aperçu ; la suppression de commande n’est pas au catalogue. |
-| `myf_prepare_wave` | create (1), adjust (1), add_orders (1), remove_orders (1), close (2), delete (2), confirm_picking (1) | plan_token+wave_ref OU references+warehouse ; vague cible pour add_to_existing ; priority low/medium/high, picking_method default/batch/cluster/barcoded_tote/per_order. |
-| `myf_prepare_preparation` | set_operator (1), set_warehouse (1), set_packing_location (1), add (1), remove (1), pick (1), update (1), assign_bin (1), remove_bin (1) | Contexte courant, bac du poste et chariot de vague distincts ; emballage, étiquettes et purge passent par les écrans de préparation. |
-| `myf_prepare_picking_mission` | create (1), scan (2) | Mission identifiée, scan additif. |
+| `myf_prepare_order` | address (1), complete (2), cancel_lines (2), tag_add (1), tag_remove (1) | `cancel_lines` annule certaines unités. Annuler toute la commande, bloquer, débloquer, changer de transporteur, réimporter ou supprimer se fait dans myF. |
+| `myf_prepare_wave` | adjust (1), remove_orders (1), close (2), delete (2), confirm_picking (1) | Vague existante seulement : la créer, la compléter ou imprimer sa liste se fait dans myF. priority low/medium/high, picking_method default/batch/cluster/barcoded_tote/per_order. |
+| `myf_prepare_preparation` | remove (1), pick (1), update (1), assign_bin (1), remove_bin (1) | Bac du poste et chariot de vague distincts. Ajout au poste, opérateur, dépôt courant, emplacement, emballage, étiquettes et purge se font dans les écrans de préparation. |
+| `myf_prepare_picking_mission` | scan (2) | Mission identifiée, scan additif. La mission se crée dans myF. |

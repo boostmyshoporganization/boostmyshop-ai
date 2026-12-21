@@ -11,8 +11,8 @@ Après le nouveau oui citant la référence de l’aperçu, classe 1 puis `myf_f
 
 ## Ne pas transformer le bilan en correction
 
-Hold/Unhold et autres gestes de commande suivent le diagnostic de commande ; reprises, mapping et renvoi de suivi
-suivent la synchro. Une action construite demandée suit [le déroulé commun](parcours-actions.md#deroule-commun).
+Hold/Unhold suivent le diagnostic de commande ; reprises et renvoi de suivi, la synchro : ces gestes se font dans myF.
+Le mapping suit aussi la synchro. Une action construite demandée suit [le déroulé commun](parcours-actions.md#deroule-commun).
 Un bilan n’autorise aucune confirmation ni lancement implicite. Tags et achats suivent aussi leurs parcours de préparation.
 
 ## Signaler

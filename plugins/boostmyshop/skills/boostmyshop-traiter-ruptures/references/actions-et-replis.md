@@ -23,21 +23,21 @@ avec les deux stocks relus. Refus : raison serveur puis Inventory > Stock transf
 
 ## Correction physique et inventaire
 
-L’inventaire (création, scan et validation, `myf_prepare_stock_take`) et l’emplacement suivent le déroulé commun.
-L’inventaire n’est ouvert que sur les comptes où Boostmyshop l’a activé ; ailleurs, il se fait dans myF.
+La consultation des inventaires est disponible sur un compte ordinaire. Si votre compte autorise la création et le scan, suivre
+le parcours de l’action demandée. La validation se fait dans myF. Pour modifier un emplacement, suivre le parcours correspondant.
 Écran de repli de l’inventaire : Inventory > Stock takes > [inventaire]. Emplacement, envoi au résultat incertain : contrôle dans
 Products > [produit] > Stock settings, aucun rejeu ni nouvel aperçu pour rejouer.
-Ajustement, niveaux et Stock helper : préparer sans effet permet de lire le refus actuel ; moteur ou héritages
-non lus bloquent la confirmation. Fiche produit : seuls les champs montrés dans l’aperçu changent.
+Corriger une quantité, valider un inventaire ou appliquer l’assistant stock (Stock helper) : [à faire dans myF](parcours-actions.md#a-faire-dans-myf).
+Niveaux : moteur ou héritages non lus bloquent la confirmation. Fiche produit : seuls les champs montrés dans l’aperçu changent.
 
 ## Kits, alias et réservation : écran seulement
 
-| Demande non construite/reportée | Écran et limite |
+| Demande | Écran et limite |
 |---|---|
 | Composition de kit | Inventory > Kits > Import File ; aucun appel de fiche produit pour modifier les composants |
 | Recalcul de kit | Inventory > Kits ; lire components et stock des composants, ne pas promettre un recalcul |
-| Alias maître/lien | Products > [produit maître] > Aliases ; candidat non construit, aucun lien créé |
-| Réaffecter la réservation | Products > [produit] > Orders to ship > Stock Allocation ; sous-écran à vérifier dans myF |
+| Alias maître/lien | Products > [produit maître] > Aliases ; geste manuel dans myF, aucun lien créé |
+| Réaffecter la réservation | Products > [produit] > Orders to ship > Stock Allocation ; vérifier la quantité affichée |
 
 Pour les kits et alias, suivre le chemin manuel indiqué. Si le sous-écran manque, donner le parent Inventory / Products
 et préciser ce qu’il faut vérifier.
