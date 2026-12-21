@@ -13,7 +13,7 @@ description: >-
   des ruptures collectives (boostmyshop-traiter-ruptures) ou un achat (boostmyshop-passer-commandes-fournisseurs).
   Ni recherche inverse de suivi seule, fiche produit ou traduction seule. Inclut le retour client RMA.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Diagnostiquer une commande

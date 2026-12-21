@@ -1,13 +1,7 @@
 # Préparation : gestes disponibles et replis
 
-Les capacités ci-dessous restent conditionnelles ; relayer tout aperçu en [trois lignes](ecritures.md#apercu-trois-lignes).
+Avant toute action, suivre [le déroulé commun](parcours-actions.md#deroule-commun) et la ligne de l’action ; aucune exécution promise avant l’aperçu.
 
-Avant toute action, suivre les [parcours et verdicts](parcours-actions.md). Ils donnent quand proposer le geste,
-les lectures utiles, l’aperçu, la confirmation ou son interdiction et l’écran de chaque action.
-
-Pour créer, ajouter ou retirer des commandes, ajuster, clôturer ou supprimer une vague, confirmer le picking,
-préparer une mission ou régler le banc, appeler le préparateur construit correspondant. La réponse actuelle du serveur
-décide : refus/indisponibilité → raison serveur puis écran ; aperçu et jeton admissible → nouveau oui citant la référence de l’aperçu, confirmation de la classe renvoyée et relecture.
 Un scan de mission reste additif et physique ; ne pas rejouer un scan après incident. Tags : métier commande, classe renvoyée par l’aperçu.
 
 ## Trois modes, mêmes limites de l’assistant
@@ -36,22 +30,6 @@ In progress > Flush shipped orders. Relire les lignes concernées dans In progre
 
 La présence d’un bouton n’établit ni droits ni disponibilité. Les détails non explorés gardent leur réserve.
 
-## Accord et reçu
-
-Après un aperçu et un jeton admissible : lire les faits et relayer l’aperçu en trois lignes au plus. Suivre [l’accord d’écriture](ecritures.md#accord-ecriture). Attendre le nouveau oui citant la référence de l’aperçu, transmettre la référence citée, le jeton et le résumé exacts à la classe renvoyée, puis lire le reçu et l’état métier. Jeton : 10 minutes, usage unique ; expiration avant envoi → nouvel aperçu et oui.
-Si l’utilisateur refuse, arrêter sans confirmation. Après incident d’envoi : pas de nouvel aperçu pour rejouer.
-Refus/perte annoncés d’abord ; effet prouvé = fait en partie, refus sans effet prouvé = échec,
-perte ou relecture impossible = inconnu, à vérifier dans myF. Un effet relu n’efface jamais l’incident.
-
 ## Replis
 
-- Lecture seule : plan et écran ; mode actions lors d’une reconnexion seulement si souhaitée.
-- Droit myF refusé : nommer le droit renvoyé, plan/écran, utilisateur habilité ou administrateur myF ; aucune reconnexion remède.
-- Action désactivée : plan/écran et administrateur du compte ; aucun changement de classe ou de connexion.
-- Rien à changer : montrer la valeur lue puis arrêter, aucun doublon.
-- Donnée critique non lue : nommer le manque ; lectures admises ou écran, aucun chiffre/identifiant inventé.
-- Refus/indisponibilité du préparateur : raison effectivement renvoyée par le serveur, puis écran de sa ligne ;
-  ne pas substituer une cause supposée à la réponse actuelle, ni contourner le refus.
-- Après envoi : séparer vérifié/incertain/non tenté, contrôle dans myF et aucun rejeu ; ne pas dire « rien modifié » sans preuve.
-
-Règles complètes : [écritures et reçu](ecritures.md#recu-apres-envoi). Le chemin renvoyé par le serveur prime un ancien libellé.
+En cas de refus, suivre [les quatre replis](ecritures.md#replis) avec l’écran du geste.

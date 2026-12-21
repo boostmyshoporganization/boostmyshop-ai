@@ -50,7 +50,7 @@ Skills (standalone operations skills drawn from Boostmyshop resources, no accoun
   codex plugin marketplace add boostmyshoporganization/boostmyshop-ai
   codex plugin add boostmyshop@boostmyshop
   ```
-- **Archives ZIP / ZIP archives** — Les archives pour Claude et ChatGPT sont disponibles dans les versions du dépôt / ZIP archives for Claude and ChatGPT are available in [Releases](https://github.com/boostmyshoporganization/boostmyshop-ai/releases). [Guide Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) · [ChatGPT guide](https://developers.openai.com/plugins/deploy/submission)
+- **Archives ZIP / ZIP archives** — Les archives pour Claude et ChatGPT sont disponibles dans les versions du dépôt / ZIP archives for Claude and ChatGPT are available in [Releases](https://github.com/boostmyshoporganization/boostmyshop-ai/releases). [Guide du plugin Claude / Claude plugin guide](https://support.claude.com/en/articles/13837440-use-plugins-in-claude) · [ChatGPT guide](https://developers.openai.com/plugins/deploy/submission)
 
 ## Signaler un problème / Report an issue
 

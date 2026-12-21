@@ -13,7 +13,7 @@ description: >-
   physique (boostmyshop-traiter-ruptures), la préparation (boostmyshop-organiser-preparation), un bilan,
   un achat fournisseur ou une synchro hors e-commerce : orienter vers le métier concerné ou boostmyshop-guide.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Réparer une synchro de canal
@@ -113,13 +113,8 @@ Après confirmation, annoncer l’incident éventuel puis lire le reçu. Pour un
 puis indiquer Integrations > [intégration] > Orders not imported > Ignore. Après le geste, relire la file dans cet écran. Sinon, dire « file non relue ».
 Correction d’une erreur et planning de flux : utiliser l’écran du back-office.
 
-| Refus / limite lu | Réponse et suite |
-|---|---|
-| Connexion lecture seule | Diagnostic et plan dans l'écran de l'étape ; reconnexion en mode actions si souhaitée. |
-| Droit myF manquant | « Votre utilisateur myF n'a pas le droit [action]. » Administrateur myF pour le rôle ; même écran. |
-| Action désactivée pour le compte | Dire le réglage retourné et l'administrateur concerné ; plan et écran, aucun contournement. |
-| Rien à changer | Expliquer ce qui est conforme et s'arrêter ; aucune relance préventive. |
-| Contrôle non lu / action réservée | Nommer la limite et l'écran ; ne pas annoncer que la reprise a eu lieu. |
+Lecture seule, droit myF manquant, action désactivée ou rien à changer : appliquer [les quatre replis](references/ecritures.md#replis) avec le diagnostic, le plan et l'écran de l'étape ; aucune relance préventive.
+Contrôle non lu ou action réservée : nommer la limite et l'écran ; ne pas annoncer que la reprise a eu lieu.
 
 Après une correction/reprise faite dans myF et signalée par l'utilisateur : relire `myf_get_feed_run` (`channel`, `feed` lu, `which: last`), la santé ciblée et l'objet concerné. Dire séparément mis en file, traité, erreurs restantes et résultat
 métier vérifié. Un résultat canal non exposé exige vérification dans le canal ; aucune promesse sur le prochain cycle.

@@ -11,7 +11,7 @@ description: >-
   manquants et besoins de réappro (boostmyshop-traiter-ruptures), un bilan global du matin
   (boostmyshop-point-du-jour), une synchro de canal (boostmyshop-reparer-synchro), ni une traduction seule.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Organiser la préparation et les vagues

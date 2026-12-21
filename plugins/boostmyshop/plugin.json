@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "boostmyshop",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Boostmyshop MCP connector and seven operations skills that help your AI assistant read e-commerce fulfillment data, explain what is blocking, and prepare only the actions your connection allows: daily review, picking waves, stock-outs, purchasing, order diagnosis, and channel sync.",
   "author": {
     "name": "Boostmyshop",

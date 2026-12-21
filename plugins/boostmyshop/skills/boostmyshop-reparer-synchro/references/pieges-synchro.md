@@ -7,7 +7,7 @@
 | « C'est la dernière erreur du compte » | `which: last_with_errors` examine les exécutions récentes, cinq au maximum. | Dire « dernière exécution avec erreurs parmi les dernières exécutions lues, cinq au maximum ». Si le nombre effectivement lu est fourni, le reprendre. Distinguer incident ancien et courant. |
 | « 12 erreurs = 12 commandes » | Références distinctes, types d'objets et tentatives | Compter séparément messages, références et ignorés ; ne pas additionner sans dédoublonnage vérifié. |
 | « Ignoré = corrigé » | Items ignored, statut source et règle | Une exclusion peut être voulue. Ignorer ou supprimer ne corrige rien. |
-| « Réessayer ne fait que télécharger » | Type réel et règles appliquées lors de la reprise | Une reprise peut facturer, engager le stock, notifier ou écrire au canal ; préparateur construit puis réponse serveur ; confirmation de la classe renvoyée après aperçu et nouveau oui citant sa référence. En classe 3, le oui doit venir de l’utilisateur habilité. |
+| « Réessayer ne fait que télécharger » | Type réel et règles appliquées lors de la reprise | Une reprise peut facturer, engager le stock, notifier ou écrire au canal ; suivre [le déroulé commun](parcours-actions.md#deroule-commun). |
 | « Le flux n'a pas démarré, je relance » | Scheduled / Running, file et dernière exécution | Une mise en file n'est pas un démarrage. Ne pas empiler les tentatives ; Feed History, puis support si nécessaire. |
 | « Le flux affiche succès, c'est réparé » | Objet importé/actualisé et résultat canal | Un succès affiché ne prouve pas le résultat métier. Vérifier l'objet importé ou publié. |
 | « System est mon canal » | Type d'intégration, boutique et intégration marchande | Présenter System/Cron comme technique ; ne pas le compter comme canal de vente. |
@@ -36,7 +36,7 @@ de stock côté canal si le diagnostic les expose. Les règles kits/alias peuven
 
 Inventory sync / Sync Inventory distingue quantité envoyée, date et Up to date. Force to outdated
 modifie un marqueur local pour rendre le produit éligible au prochain export ; ce n'est ni une correction
-physique ni un envoi immédiat. C'est un geste d'écran. Pour l’export construit, appeler le préparateur puis suivre la réponse serveur ; confirmation de la classe renvoyée après aperçu et nouveau oui citant sa référence.
+physique ni un envoi immédiat. C'est un geste d'écran. Pour l’export construit, suivre [le déroulé commun](parcours-actions.md#deroule-commun).
 Ne pas saisir un stock arbitraire dans myF ou sur le site pour faire disparaître un écart d'export.
 
 ## Suivi non reçu par le canal

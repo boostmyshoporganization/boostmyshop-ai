@@ -12,7 +12,7 @@ description: >-
   un transfert interne (boostmyshop-traiter-ruptures), un retour client, une note seule
   ou un bilan d'activité : orienter vers le métier concerné ou boostmyshop-guide.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Passer les commandes fournisseurs
@@ -113,13 +113,8 @@ Avec aperçu et jeton admissible, utiliser `myf_confirm_class_1`, `myf_confirm_c
 selon la classe renvoyée, après le nouveau oui citant la référence de l’aperçu. En classe 3, le oui vient de l’utilisateur habilité. Recopier `preview_ref`, `confirmation_token` et `action_summary`. Jeton à usage unique, valable 10 minutes. Après expiration ou changement de périmètre, refaire l’aperçu et obtenir un nouvel accord.
 Résultat partiel ou inconnu : lectures seules, « état inconnu, vérifier dans myF » ; aucun nouvel essai implicite.
 
-| Refus lu | Réponse et suite |
-|---|---|
-| Connexion en lecture seule | Donner le plan et l'écran de l'étape ; reconnexion en mode actions si souhaitée. |
-| Droit myF manquant | « Votre utilisateur myF n'a pas le droit [action]. » Administrateur myF pour le rôle ; même écran. |
-| Action désactivée pour le compte | Expliquer le réglage signalé ; administrateur du compte ; plan et même écran, sans contournement. |
-| Rien à changer | Dire ce qui est déjà conforme ; ne rien confirmer ni recréer. |
-| Contrôle non lu / sélection partielle | Nommer le manque ; compléter la lecture ou donner l'écran ; aucun jeton exploitable. |
+Lecture seule, droit myF manquant, action désactivée ou rien à changer : appliquer [les quatre replis](references/ecritures.md#replis) avec le plan et l'écran de l'étape.
+Contrôle non lu ou sélection partielle : nommer le manque ; compléter la lecture ou donner l'écran ; aucun jeton exploitable.
 
 Écart outil/écran non expliqué ou besoin non couvert : après la réponse, suivre « Signaler » dans `boostmyshop-guide` ; une seule proposition par sujet.
 

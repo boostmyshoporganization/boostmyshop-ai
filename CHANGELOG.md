@@ -2,6 +2,12 @@
 
 - Skill autonome `migrate-without-breaking-operations` 1.0.0 pour préparer et mener une migration e-commerce.
 
+## Boostmyshop 1.1.1
+
+- Skills allégées : chaque skill contient seulement les écrans, outils et termes qu'elle utilise.
+- Description du connecteur et icône conformes aux règles des annuaires de plugins.
+- README : exemples de demandes, données échangées et contact du support.
+
 ## Boostmyshop 1.1.0
 
 - Connecteur MCP Boostmyshop et sept skills Boostmyshop dans `plugins/boostmyshop/`.

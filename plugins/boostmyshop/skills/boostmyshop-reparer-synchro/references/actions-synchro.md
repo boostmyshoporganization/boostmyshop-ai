@@ -1,13 +1,8 @@
 # Synchro : reprise réellement montée et écrans
 
-Suivre d’abord [les parcours par action](parcours-actions.md) ; la réponse du préparateur fait foi.
-Les capacités ci-dessous restent conditionnelles ; relayer tout aperçu en [trois lignes](ecritures.md#apercu-trois-lignes).
-
-Suivre les [parcours par action](parcours-actions.md) pour les six actions construites : mapping, resync_item,
-retry_errors, retry_import, resend_tracking et run_feed. **Appeler le préparateur sans effet**, puis lire sa réponse actuelle.
-Refus/indisponibilité : raison serveur puis écran ; aperçu avec jeton admissible : montrer les effets, attendre le nouveau oui citant sa référence,
-confirmer la classe renvoyée et relire. Mapping en classe 1 ; reprises en classe 3 : nouveau oui explicite de l’utilisateur habilité citant la référence de l’aperçu.
-Ne jamais promettre le lancement avant l’aperçu ni utiliser un autre appel pour contourner un refus.
+Avant toute action, suivre [le déroulé commun](parcours-actions.md#deroule-commun) et la ligne de l’action ; aucune exécution promise avant l’aperçu.
+Six actions construites : mapping (classe 1) ; resync_item, retry_errors, retry_import, resend_tracking et run_feed (classe 3).
+Aucun autre appel pour contourner un refus.
 
 ## Disponibilité et lancement
 
@@ -34,23 +29,3 @@ Les formulaires de mapping restent à vérifier à l’écran. Garder les autres
 nommer les contrôles non vérifiés et ne jamais reconstruire une configuration dont les secrets sont masqués.
 `retry_import` et `retry_errors` peuvent viser la même erreur order/route : une seule reprise manuelle, jamais les deux.
 Après geste manuel : `myf_get_feed_run` last, santé ciblée et objet métier ; preuve côté canal non lue signalée.
-
-## Accord et reçu
-
-Après un aperçu et un jeton admissible : lire les faits et relayer l’aperçu en trois lignes au plus. Suivre [l’accord d’écriture](ecritures.md#accord-ecriture). Attendre le nouveau oui citant la référence de l’aperçu, transmettre la référence citée, le jeton et le résumé exacts à la classe renvoyée, puis lire le reçu et l’état métier. Jeton : 10 minutes, usage unique ; expiration avant envoi → nouvel aperçu et oui.
-Si l’utilisateur refuse, arrêter sans confirmation. Après incident d’envoi : pas de nouvel aperçu pour rejouer.
-Refus/perte annoncés d’abord ; effet prouvé = fait en partie, refus sans effet prouvé = échec,
-perte ou relecture impossible = inconnu, à vérifier dans myF. Un effet relu n’efface jamais l’incident.
-
-## Replis
-
-- Lecture seule : plan et écran ; mode actions lors d’une reconnexion seulement si souhaitée.
-- Droit myF refusé : nommer le droit renvoyé, plan/écran, utilisateur habilité ou administrateur myF ; aucune reconnexion remède.
-- Action désactivée : plan/écran et administrateur du compte ; aucun changement de classe ou de connexion.
-- Rien à changer : montrer la valeur lue puis arrêter, aucun doublon.
-- Donnée critique non lue : nommer le manque ; lectures admises ou écran, aucun chiffre/identifiant inventé.
-- Refus/indisponibilité du préparateur : raison effectivement renvoyée par le serveur, puis écran de sa ligne ;
-  ne pas substituer une cause supposée à la réponse actuelle, ni contourner le refus.
-- Après envoi : séparer vérifié/incertain/non tenté, contrôle dans myF et aucun rejeu ; ne pas dire « rien modifié » sans preuve.
-
-Règles complètes : [écritures et reçu](ecritures.md#recu-apres-envoi). Le chemin renvoyé par le serveur prime un ancien libellé.
